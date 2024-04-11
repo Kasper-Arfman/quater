@@ -1,0 +1,47 @@
+#:kivy 2.0.0
+
+<Quater>:
+    orientation: 'vertical'
+
+
+    Label:
+        text: 'pV = nRT'
+
+    VariableEntry:
+        var: 'p'
+
+    VariableEntry:
+        var: 'v'
+
+    VariableEntry:
+        var: 'n'
+
+    VariableEntry:
+        var: 'R'
+
+    VariableEntry:
+        var: 'T'
+
+
+
+
+
+
+
+<VariableEntry>:
+    var: '1'
+    orientation: 'horizontal'
+
+    CheckBox:
+        group: 1
+
+    Label:
+        text: root.var
+    TextInput:
+        input_type: 'number'
+        input_filter: 'float'
+        write_tab: False
+        multiline: False
+    TextInput:
+        write_tab: False
+        multiline: False
