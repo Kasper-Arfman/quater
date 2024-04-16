@@ -1,47 +1,108 @@
 #:kivy 2.0.0
 
-<Quater>:
+<Quation>:
     orientation: 'vertical'
+    selected: None
+    solution: 0
 
+    # == For Debugging Purpose Only == #
+    # BoxLayout:
+    #     size_hint_y: 0.2
+    #     orientation: 'horizontal'
+    #     Label:
+    #         text: str(root.selected)
+    #     Label:
+    #         text: str(root.vars['p'])
+    #     Label:
+    #         text: str(root.vars['V'])
+    #     Label:
+    #         text: str(root.vars['n'])
+    #     Label:
+    #         text: str(root.vars['R'])
+    #     Label:
+    #         text: str(root.vars['T'])
 
-    Label:
+    Button:
+        size_hint_y: None
+        height: 100
         text: 'pV = nRT'
 
-    VariableEntry:
-        var: 'p'
+    ScrollView:
+        do_scroll_x: False
+        do_scroll_y: True
+        BoxLayout:
+            orientation: 'vertical'
+            size_hint_y: None
+            height: self.minimum_height
+            quation: root
+            canvas.before:
+                Color:
+                    rgba: 1, 1, 1, 1
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+            id: entry_field
+            pos_hint: {'center_x': 0.5}
 
-    VariableEntry:
-        var: 'v'
-
-    VariableEntry:
-        var: 'n'
-
-    VariableEntry:
-        var: 'R'
-
-    VariableEntry:
-        var: 'T'
-
-
-
-
-
-
+    Button:       
+        size_hint_y: None
+        height: 100
+        text: 'Solve'
+        disabled: not root.selected
+        on_press:
+            root.solve(root.selected)
 
 <VariableEntry>:
-    var: '1'
     orientation: 'horizontal'
+    unit: self.SI
+    size_hint_y: None
+    color_default: (0.1, 0.6, 1.0, 1)
+    color_selected: (0.1, 1.0, 0.6, 1)
+    color: (0.1, 0.6, 1.0, 1)
+    height: 160
+    padding: 20
+    canvas:
+        Color:
+            rgba: self.color
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [(20, 20), (20, 20), (20, 20), (20, 20)]
+        Color:
+            rgba: 0, 0, 0, 1
+        Line:
+            width: 2
+            rounded_rectangle: self.x, self.y, self.width, self.height, 20, 20, 20, 20
+
+
 
     CheckBox:
+        id: checkbox
         group: 1
+        # size_hint_x: 0.1
+        on_active:
+            root.change_color(self.active)
 
+        on_press:
+            root.parent.quation.selected = root
+            # root.parent.parent.parent.selected = root
+            # root.color = (0.1, 1.0, 0.6, 1)
+            # root.change_color(self.active)
     Label:
+        size_hint_x: 0.5
         text: root.var
+        # text: str(checkbox.active)
     TextInput:
+        id: var_qty
         input_type: 'number'
         input_filter: 'float'
         write_tab: False
         multiline: False
-    TextInput:
-        write_tab: False
-        multiline: False
+        disabled: checkbox.active
+        on_text:
+            root.register()
+    Button:
+        id: var_unit
+        text: root.unit
+        on_press:
+            root.select_unit()
