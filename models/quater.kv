@@ -8,6 +8,10 @@
         ScrollView:
             do_scroll_x: False
             do_scroll_y: True
+
+            
+
+
             BoxLayout:
                 id: entry_field
 
@@ -15,12 +19,13 @@
                 size_hint_y: None
                 height: self.minimum_height
                 spacing: 10
+                padding: 10
                 
                 pos_hint: {'center_x': 0.5}
 
         Button:
             size_hint_y: None   
-            height: 100 
+            height: 80 
             text: 'Solve'
             font_size: 24
             disabled: not root.selected

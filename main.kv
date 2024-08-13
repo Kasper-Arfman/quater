@@ -3,15 +3,33 @@
     BoxLayout:
         orientation: 'vertical'
         id: box_layout
-        Button:
-            size_hint_y: None
-            height: 100
+        spacing: 10
+
+        TitleButton:
             text: root.text
             on_press:
-                root.to_home()
+                root.sm.transition.direction = 'right'
+                root.sm.current = 'home'
 
         # <Quater widget gets appended programmaticaly>
         # ...
+
+
+<TitleButton>:
+    size_hint_y: None
+    height: 70
+    color: .95, .95, .95, 1
+    font_size: 23
+
+    background_color: 0,0,0,0
+    canvas.before:
+        Color:
+            rgba: (.0,.7,.7,1) if self.state=='normal' else (0,.85,.85,1)
+        Rectangle:
+            pos: self.pos
+            size: self.size
+            # radius: [root.height/4,]
+
 
 
 

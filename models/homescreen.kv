@@ -3,6 +3,7 @@
     BoxLayout:
         orientation: 'vertical'
         spacing: 10
+        padding: 20
 
         HomeScreenHeader:
 
@@ -39,3 +40,8 @@
             pos: self.pos
             size: self.size
             radius: [root.height/2,]
+        Color:
+            rgba: (.0,.75,.75,1) if self.state=='normal' else (0,.85,.85,1)
+        Line:
+            width: 1.5
+            rounded_rectangle: self.x, self.y, self.width, self.height, self.height/2

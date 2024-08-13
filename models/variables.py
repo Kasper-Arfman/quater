@@ -39,6 +39,11 @@ class VariableEntry(BoxLayout):
         'units':1, 
         'psi':1, 
         'atm':1,
+        'unit1': 1,
+        'unit2': 1,
+        'unit3': 1,
+        'unit4': 1,
+        'unit5': 1,
         }
     
     active = BooleanProperty(False)
@@ -50,29 +55,24 @@ class VariableEntry(BoxLayout):
         widget_touch_pos = button.to_widget(*pos)
         return button.collide_point(*widget_touch_pos)
     
-    def on_button(self, button: Button):
+    def on_popup_button(self, button: Button):
         self.unit = button.text
         self.popup.dismiss()
         self.get()
     
     def select_unit(self):
-        self.popup = Popup()
-        
-        layout = BoxLayout(orientation='vertical')
+        self.popup = SelectUnitPopup()
+        layout = self.popup.ids.layout
         for u in self.UNITS:
-            bt = Button(text=u)
-            bt.bind(on_press=self.on_button)
+            bt = PopupButton(text=u)
+            bt.bind(on_press=self.on_popup_button)
             layout.add_widget(bt)
-            
-        self.popup.add_widget(layout)
-            
         self.popup.open()
         return
-    
+  
     def register(self):
         """Read textinput and unit and store in a variable"""
         raise NotImplementedError('still need to do this')
-    
     
     def get(self):
         """Lookup value from variable"""
@@ -94,6 +94,14 @@ class VariableEntry(BoxLayout):
             self.color = self.color_selected
         else:
             self.color = self.color_default
+      
+      
+class SelectUnitPopup(Popup):
+    pass 
+
+class PopupButton(Button): ...
+      
+      
         
 class PressureEntry(VariableEntry):
     name = 'Pressure'

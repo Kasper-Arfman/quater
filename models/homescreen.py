@@ -14,7 +14,7 @@ Builder.load_file('models\homescreen.kv')
 
 class HomeScreen(Screen):
     def __init__(self, screen_manager: ScreenManager, quaters: list[Quater], **kwargs):
-        self.screen_manager = screen_manager
+        self.sm = screen_manager
         self.quaters = quaters
         super().__init__(**kwargs)
 
@@ -25,7 +25,9 @@ class HomeScreen(Screen):
             self.ids.quater_list.add_widget(bt)
 
     def on_button(self, button: Button=None):
-        self.screen_manager.current = button.text
+        self.sm.transition.direction = 'left'
+        self.sm.current = button.text
+        
         
         
 class HomeScreenButton(Button): ...

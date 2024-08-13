@@ -39,16 +39,16 @@ class QuaterScreen(Screen):
     text = StringProperty('Quater')
 
     def __init__(self, screen_manager: ScreenManager, quater: Quater, **kwargs):
-        self.screen_manager = screen_manager
+        self.sm = screen_manager
         self.quater = quater
         super().__init__(**kwargs)
 
     def on_kv_post(self, base_widget):
         self.ids.box_layout.add_widget(self.quater())
         self.text = self.quater.name
-
-    def to_home(self):
-        self.screen_manager.current = 'home'
+        
+        
+class TitleButton(Button): ...
                 
 
 if __name__ == '__main__':
