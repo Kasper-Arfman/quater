@@ -1,0 +1,130 @@
+#:kivy 2.0.0
+<VariableEntry>:
+    unit: root.SI
+    active: False
+
+    orientation: 'horizontal'
+    size_hint_y: None
+    height: self.minimum_height
+
+    Button:
+        id: toggle_button
+        text: 'o'
+        size_hint: None, None
+        size: 70, 70
+        pos_hint: {'center_y': 0.5}
+        canvas.before:
+            Color:
+                rgba: (0.0, 0.7, 0.7, .3) if root.active else (0.2, 0.2, 0.2, 1)
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [self.height/2]
+
+    BoxLayout:
+        orientation: 'vertical'
+        size_hint_y: None
+        height: self.minimum_height
+        color_default: (0.0, 0.7, 0.7, 1)
+        color_selected: (0.0, 0.95, 0.95, 1)
+        color: (0.0, 0.7, 0.7, 1)
+        spacing: 5
+        padding: 12
+        
+        canvas.before:
+            Color:
+                rgba: (0.0, 0.7, 0.7, .3) if root.active else (0.2, 0.2, 0.2, 1)
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [20]
+            Color:
+                rgba: (0.0, 0.7, 0.7, 1)
+            Line:
+                width: 1
+                rounded_rectangle: self.x, self.y, self.width, self.height, 20
+
+        VarEntryTitle:
+            text: root.name
+
+        BoxLayout:
+            orientation: 'horizontal'
+            spacing: 10
+
+            size_hint_y: None
+            height: self.minimum_height
+
+            VarEntryInput:
+                id: var_qty
+                disabled: root.active
+                # on_text:
+                #     root.register()
+
+            VarEntryUnitButton:
+                text: root.unit
+                # on_press:
+                #     root.select_unit()
+
+<VarEntryTitle@Label>:
+    # Font Styling
+    size_hint: None, None
+    size: self.texture_size
+    font_size: 18
+    color: 0.95, 0.95, 0.95, 1
+
+
+<VarEntrySymbol@Label>:
+    # size_hint_x: 0.5
+    # text: str(checkbox.active)
+
+<VarEntryInput@TextInput>:
+    input_type: 'number'
+    input_filter: 'float'
+    multiline: False
+
+    # Text styling
+    font_size: '18sp'
+    halign: 'right'
+    padding: [20, 0]
+    
+    padding_y: [self.height / 2.0 - (self.line_height / 2.0) * len(self._lines), 0]  # center vertically
+
+    # Background and border
+    background_color: 0, 0, 0, 0
+    canvas.before:
+        Color:
+            rgba: 0.0, 0.0, 0.0, 1
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [12]
+        Color:
+            rgba: .0, .9, .9, 1
+        Line:
+            width: 1
+            rounded_rectangle: self.x, self.y, self.width, self.height, root.height/4 ##, 10, 10, 10
+        Color:
+            rgba: 1, 1, 1, 1  # set the color of input text
+
+
+<VarEntryUnitButton@Button>:
+    # id: var_unit
+    # text: root.unit
+    size_hint: None, None,
+    size: dp(100), dp(50)
+
+    font_size: 17
+
+    background_color: 0,0,0,0
+    canvas.before:
+        Color:
+            rgba: (.0,.65,.65, 1) if self.state=='normal' else (0,.85,.85,1)
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [root.height/4,]
+        Color:
+            rgba: .0, .0, .0, 1
+        Line:
+            width: 1
+            rounded_rectangle: self.x, self.y, self.width, self.height, root.height/4

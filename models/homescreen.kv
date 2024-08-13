@@ -1,0 +1,41 @@
+#:kivy 2.0.0
+<HomeScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        spacing: 10
+
+        HomeScreenHeader:
+
+        ScrollView:
+            do_scroll_y: True
+
+            # Populated by models/homescreen.py > HomeScreen
+            # list[HomeScreenButton]
+            BoxLayout:
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: 10
+                id: quater_list
+                orientation: 'vertical'
+
+<HomeScreenHeader@Label>:
+    size_hint_y: None
+    height: 70
+
+    text: 'Select Quater:'
+    color: .95, .95, .95, 1
+    font_size: 23
+
+<HomeScreenButton>:
+    size_hint_y: None
+    height: 65
+    font_size: 18
+    
+    background_color: 0,0,0,0
+    canvas.before:
+        Color:
+            rgba: (.0,.7,.7,1) if self.state=='normal' else (0,.85,.85,1)
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [root.height/2,]

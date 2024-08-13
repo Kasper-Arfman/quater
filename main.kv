@@ -1,0 +1,18 @@
+#:kivy 2.0.0
+<QuaterScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        id: box_layout
+        Button:
+            size_hint_y: None
+            height: 100
+            text: root.text
+            on_press:
+                root.to_home()
+
+        # <Quater widget gets appended programmaticaly>
+        # ...
+
+
+
+

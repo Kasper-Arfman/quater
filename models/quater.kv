@@ -1,0 +1,29 @@
+#:kivy 2.0.0
+<Quater>:
+    selected: None
+    solution: 0
+    BoxLayout:
+        orientation: 'vertical'
+
+        ScrollView:
+            do_scroll_x: False
+            do_scroll_y: True
+            BoxLayout:
+                id: entry_field
+
+                orientation: 'vertical'
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: 10
+                
+                pos_hint: {'center_x': 0.5}
+
+        Button:
+            size_hint_y: None   
+            height: 100 
+            text: 'Solve'
+            font_size: 24
+            disabled: not root.selected
+            background_color: (0.1, 1.0, 0.4, 1) if root.selected else (0.3, 0.8, 0.5, 1.0)
+            on_press:
+                root._solve()  # rename to on_solve

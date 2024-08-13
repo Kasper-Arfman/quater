@@ -1,46 +1,22 @@
 from kivy.app import App
-from kivy.lang import Builder
 from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.button import Button
+from kivy.properties import ObjectProperty
 
-kv_string = """
-<ColorChangingBoxLayout>:
-    color: 1, 0, 0, 1
-    canvas.before:
-        Color:
-            rgba: self.color
-        Rectangle:
-            pos: self.pos
-            size: self.size
+class MyBoxLayout(BoxLayout):
 
-<ColorChangingButton>:
-    text: 'Press me to change color'
-    on_press: root.parent.change_color()
+    def __init__(self, **kwargs):
+        super(MyBoxLayout, self).__init__(**kwargs)
 
-BoxLayout:
-    orientation: 'vertical'
-    ColorChangingBoxLayout:
-        id: layout
-        ColorChangingButton:
-            size_hint_y: None
-            height: '48dp'
-"""
+    def on_kv_post(self, base_widget):
+        # Populate the BoxLayout with buttons
+        for i in range(5):
+            btn = Button(text=f"Button {i+1}")
+            self.ids.box_layout.add_widget(btn)
 
-class ColorChangingBoxLayout(BoxLayout):
-    # color = [1, 0, 0, 1]  # Red color initially
-
-    def change_color(self):
-        if self.color == [1, 0, 0, 1]:  # If current color is red
-            self.color = [0, 1, 0, 1]    # Change to green
-        else:
-            self.color = [1, 0, 0, 1]    # Change to red
-
-class ColorChangingButton(Button):
-    pass
-
-class TestApp(App):
+class MyApp(App):
     def build(self):
-        return Builder.load_string(kv_string)
+        return MyBoxLayout()
 
 if __name__ == '__main__':
-    TestApp().run()
+    MyApp().run()
