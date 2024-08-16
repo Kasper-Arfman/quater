@@ -8,6 +8,7 @@
 
     spacing: 8
 
+    # Toggle butotn
     Button:
         id: toggle_button
         text: ''
@@ -21,41 +22,46 @@
 
         canvas.before:
             Color:
-                rgba: (0.1, 1.0, 0.4, 1) if root.active else (0.2, 0.2, 0.2, 1)
+                # rgba: (0.1, 1.0, 0.4, 1) if root.active else (0.2, 0.2, 0.2, 1)
+                rgba: (0.1, 0.95, 0.5, 1) if root.active else (0.2, 0.2, 0.2, 1)
             RoundedRectangle:
                 pos: self.pos
                 size: self.size
                 radius: [self.height/2]
             Color:
-                rgba: (0.7, 1.0, 0.7, 1) if root.active else (0.8, 0.8, 0.8, 1)
+                rgba: (0.85, 0.8, 0.7, 1) if root.active else (0.7, 0.7, 0.7, 1)
             Line:
                 width: 2
                 rounded_rectangle: self.x, self.y, self.width, self.height, self.height/2
 
-
+    # Right panel
     BoxLayout:
         orientation: 'vertical'
         size_hint_y: None
         height: self.minimum_height
-        color_default: (0.0, 0.7, 0.7, 1)
-        color_selected: (0.0, 0.95, 0.95, 1)
-        color: (0.0, 0.7, 0.7, 1)
+        # color_default: (0.2, 0.2, 0.2, 1)
+        # color_selected: (0.0, 0.95, 0.95, 1)
+        # color: (0.0, 0.7, 0.7, 1)
         spacing: 5
         padding: 12
         
         canvas.before:
             Color:
-                rgba: (0.0, 0.65, 0.35, 1) if root.active else (0.2, 0.2, 0.2, 1)
+                # rgba: (0.0, 0.65, 0.35, 1) if root.active else (0.1, 0.1, 0.1, 1)
+                rgba: (0.0, 0.60, 0.40, 1) if root.active else (0.1, 0.1, 0.1, 1)
             RoundedRectangle:
                 pos: self.pos
                 size: self.size
                 radius: [20]
             Color:
-                rgba: (0.0, 0.7, 0.7, 1)
+                # rgba: (0.7, 1.0, 0.7, 1) if root.active else (0.0, 0.7, 0.7, 1)
+                rgba: (0.2, 0.75, 0.5, 1) if root.active else (0.0, 0.7, 0.7, 1)
+                
             Line:
-                width: 1
+                width: 1.5
                 rounded_rectangle: self.x, self.y, self.width, self.height, 20
 
+        # Title
         VarEntryTitle:
             text: root.name
 
@@ -66,14 +72,17 @@
             size_hint_y: None
             height: self.minimum_height
 
+            # Input Field
             VarEntryInput:
                 id: var_qty
                 disabled: root.active
+                border_color: .7, .7, .7, 1
+                background_color: 0.3, 0.3, 0.3, 1
 
                 # upon_text: root.register
                 upon_user_input: root.upon_user_input
 
-
+            # Unit Button
             VarEntryUnitButton:
                 text: root.unit.name if root.unit else 'Error'
                 on_press:

@@ -3,8 +3,8 @@ if __name__ == '__main__':
     sys.path.append(r'C:\Users\arfma005\GitHub\quater')
     
 from kivy.config import Config
-Config.set('graphics', 'width', '300')
-Config.set('graphics', 'height', '600')
+Config.set('graphics', 'width', '327')
+Config.set('graphics', 'height', '720')
 
 from kivy.uix.button import Button
 from kivy.uix.popup import Popup

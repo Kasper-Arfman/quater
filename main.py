@@ -11,7 +11,6 @@ from models.homescreen import HomeScreen
 from models.quater import GasLaw, Quater, UVvis, Concentration
 from models.variables import *
 
-    
 Config.set('graphics', 'width', '327')
 Config.set('graphics', 'height', '720')
     
