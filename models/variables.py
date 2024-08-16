@@ -127,92 +127,44 @@ class CustomTextInput(TextInput):
         
 class PressureEntry(VariableEntry):
     name = 'Pressure'
-    UNITS: list[Unit] = [
-        BAR,
-        MILIBAR,
-        KILOBAR,
-    ]
+    UNITS: list[Unit] = PRESSURES
     
 class VolumeEntry(VariableEntry):
     name = 'Volume'
-    UNITS: list[Unit] = [
-        CUBIC_METER,
-        LITRE,
-        MILILITRE,
-        MICROLITRE,
-    ]
+    UNITS: list[Unit] = VOLUMES
     
 class AmountEntry(VariableEntry):
     name = 'Amount'
-    UNITS: list[Unit] = [
-        MOLE,
-        # MILIMOLE,
-        # MICROMOLE,
-        # MOLECULE,
-    ]
+    UNITS: list[Unit] = AMOUNTS
         
 class TemperatureEntry(VariableEntry):
     name = 'Temperature'
-    UNITS = [
-        KELVIN,
-        CELSIUS,
-        FAHRENHEIT,
-    ]
+    UNITS = TEMPERATURES
 
 class AbsorbanceEntry(VariableEntry):
     name = 'Absorbance'
-    UNITS = [
-        ABSORBANCE_UNIT,
-        # MILIAU,
-    ]
+    UNITS = ABSORBANCES
     
 class ConcentrationEntry(VariableEntry):
     name = 'Concentration'
-    UNITS = [
-        MOLAR,
-        # MILIMOLAR,
-        # MICROMOLAR,
-        # PICOMOLAR,
-    ]
+    UNITS = CONCENTRATIONS
     
 class ExtinctionCoefficientEntry(VariableEntry):
     name = 'Extinction Coefficient'
-    UNITS: list[Unit] = [
-        ABSORPTIVITY_PER_CENTIMETER,
-        # ABSORPTIVITY_PER_METER,
-    ]
+    UNITS: list[Unit] = EXTINCTIONS
     
 class DistanceEntry(VariableEntry):
     name = 'Distance'
-    UNITS = [
-        METER,
-        # MILIMETER,
-        # KILOMETER,
-        # MICROMETER,
-        # NANOMETER,
-    ]
+    UNITS = DISTANCES
     
 class MassEntry(VariableEntry):
     name = 'Mass'
-    UNITS = [
-        KILOGRAM,
-        # GRAM,
-        # MILIGRAM,
-        # TON,
-        # POUND,
-    ]
+    UNITS = MASSES
     
 class MolarMassEntry(VariableEntry):
+    name = 'Molar Mass'
+    UNITS = MOLAR_MASSES
     
-    name = 'MolarMass'
-    UNITS = [
-        # KILOGRAM_PER_MOLE,
-        # GRAM_PER_MOLE,
-        DALTON,
-        # KILODALTON,
-        # BASEPAIRS,
-        # KILOBASEPAIRS,
-    ]
     
 if __name__ == "__main__":
     from kivy.app import App
