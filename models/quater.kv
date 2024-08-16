@@ -23,12 +23,32 @@
                 
                 pos_hint: {'center_x': 0.5}
 
-        Button:
-            size_hint_y: None   
-            height: 80 
+        SolveButton:
+            # size_hint_y: None   
+            # height: 80 
             text: 'Solve'
-            font_size: 24
+            # font_size: 24
             disabled: not root.selected
-            background_color: (0.1, 1.0, 0.4, 1) if root.selected else (0.3, 0.8, 0.5, 1.0)
+            # background_color: (0.1, 1.0, 0.4, 1) if root.selected else (0.3, 0.8, 0.5, 1.0)
             on_press:
                 root._solve()  # rename to on_solve
+
+
+<SolveButton>:
+    size_hint_y: None
+    height: 65
+    font_size: 18
+    
+    background_color: 0,0,0,0
+    canvas.before:
+        Color:
+            rgba:  (0.3, 0.8, 0.5, 1.0) if self.state=='normal' else (0.1, 1.0, 0.4, 1)
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [root.height/2,]
+        Color:
+            rgba: (0.3, 0.8, 0.5, .5) if self.state=='normal' else (0.1, 1.0, 0.4, .5)
+        Line:
+            width: 1.5
+            rounded_rectangle: self.x, self.y, self.width, self.height, self.height/2

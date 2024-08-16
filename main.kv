@@ -4,6 +4,16 @@
         orientation: 'vertical'
         id: box_layout
         spacing: 10
+        padding: 10
+
+        # BoxLayout:
+        #     # id: box_layout
+
+        #     orientation: 'vertical'
+        #     padding: 12
+
+        #     size_hint_y: None
+        #     height: self.minimum_height
 
         TitleButton:
             text: root.text
@@ -17,18 +27,32 @@
 
 <TitleButton>:
     size_hint_y: None
-    height: 70
+    height: 65
     color: .95, .95, .95, 1
-    font_size: 23
+    font_size: 18
 
     background_color: 0,0,0,0
+    # canvas.before:
+    #     Color:
+    #         rgba: (.0,.7,.7,1) if self.state=='normal' else (0,.85,.85,1)
+    #     RoundedRectangle:
+    #         pos: self.pos
+    #         size: self.size
+    #         radius: [root.height/2,]
+
+
     canvas.before:
         Color:
             rgba: (.0,.7,.7,1) if self.state=='normal' else (0,.85,.85,1)
-        Rectangle:
+        RoundedRectangle:
             pos: self.pos
             size: self.size
-            # radius: [root.height/4,]
+            radius: [root.height/2,]
+        Color:
+            rgba: (.0,.75,.75,1) if self.state=='normal' else (0,.85,.85,1)
+        Line:
+            width: 1.5
+            rounded_rectangle: self.x, self.y, self.width, self.height, self.height/2
 
 
 

@@ -1,53 +1,38 @@
 if __name__ == '__main__':
     import sys
     sys.path.append(r'C:\Users\arfma005\GitHub\quater')
+    
+from kivy.config import Config
+Config.set('graphics', 'width', '300')
+Config.set('graphics', 'height', '600')
 
 from kivy.uix.button import Button
 from kivy.uix.popup import Popup
 from kivy.uix.boxlayout import BoxLayout
-from kivy.properties import BooleanProperty, StringProperty
+from kivy.uix.textinput import TextInput  # WEIRD BUG IT SETS GRAPHICS
+from kivy.properties import BooleanProperty, StringProperty, NumericProperty, ListProperty, ObjectProperty
 from kivy.lang import Builder
+
+from units import *
 
 Builder.load_file(r"models\variables.kv")
 
-
-
-class Unit: ...
-
-class TemperatureUnit:
-    def to_SI(self, F): ...
-    
-    def from_SI(self, C): ...
-
-class Celsius(TemperatureUnit): ...
-
-class Fahrenheit(TemperatureUnit):
-    def to_SI(self, F): ...
-    
-    def from_SI(self, C): ...
-
-
-
+class PopupButton(Button):
+    unit: Unit = ObjectProperty(MILIBAR)
 
 class VariableEntry(BoxLayout):
-    name = 'Variable'
-    var = 'units'
-    default = 1
-    SI = 'units'
-    UNITS = {
-        'mbar':1e-3, 
-        'units':1, 
-        'psi':1, 
-        'atm':1,
-        'unit1': 1,
-        'unit2': 1,
-        'unit3': 1,
-        'unit4': 1,
-        'unit5': 1,
-        }
+    name = 'Pressure Unit'
+    UNITS: list[Unit] = [
+        BAR,
+        MILIBAR,
+        KILOBAR,
+    ]
     
-    active = BooleanProperty(False)
-    # user_input = StringProperty('')
+    value = NumericProperty(0)
+    unit: Unit = ObjectProperty(None)
+    
+    def on_kv_post(self, *a):
+        self.unit = self.UNITS[0]
             
     def collides(self, pos) -> bool:
         """Determine where the user may click to select a variable"""
@@ -55,154 +40,179 @@ class VariableEntry(BoxLayout):
         widget_touch_pos = button.to_widget(*pos)
         return button.collide_point(*widget_touch_pos)
     
-    def on_popup_button(self, button: Button):
-        self.unit = button.text
+    def on_popup_button(self, button: PopupButton=None):
+        self.unit = button.unit
+        self.update_value()
         self.popup.dismiss()
-        self.get()
+        return
     
-    def select_unit(self):
+    def update_value(self):
+        converted_value = self.unit.from_SI(self.value)
+        self.set_text(converted_value)
+        
+    
+    def on_unit_button(self):
         self.popup = SelectUnitPopup()
         layout = self.popup.ids.layout
-        for u in self.UNITS:
-            bt = PopupButton(text=u)
+        for unit in self.UNITS:
+            bt = PopupButton(unit=unit)
             bt.bind(on_press=self.on_popup_button)
             layout.add_widget(bt)
         self.popup.open()
         return
-  
-    def register(self):
-        """Read textinput and unit and store in a variable"""
-        raise NotImplementedError('still need to do this')
     
-    def get(self):
-        """Lookup value from variable"""
-        qty = float(self.ids.var_qty.text or 0)
+    def upon_user_input(self, text):
+        """convert the input to SI and store in self.value
+        TODO: Also implement deletions
+        """
+        val = float(text or 0)
         unit = self.unit
-        magn = self.UNITS.get(unit)  
-        value = qty * magn
-        return value
-    
-    def set(self, value):
-        """Writes the value to a variable"""
-        self.ids.var_qty.text = f'{value:,.2f}'
+        self.value = unit.to_SI(val)
+        # print(f"Reading {val = }\n{unit = }\n{self.value = }")
         return
     
-    
-        
-    def change_color(self, is_active):
-        if is_active:
-            self.color = self.color_selected
-        else:
-            self.color = self.color_default
-      
+    def set_text(self, value):
+        """Writes the value to a variable"""
+        self.ids.var_qty.set_value(f'{value:,.2f}')
+        return    
       
 class SelectUnitPopup(Popup):
     pass 
 
-class PopupButton(Button): ...
       
+class VarEntryInput(BoxLayout):
+    radius = NumericProperty(12)
+    background_color = ListProperty([.3, .3, .3, 1])
+    foreground_color = ListProperty([1, 1, 1, 1])
+    cursor_color = ListProperty([1, 1, 1, 1])
+    border_color = ListProperty([1, 1, 1, 1])
+    border_width = NumericProperty(1)
+    disabled = BooleanProperty(False)
+    value = NumericProperty(0)
+
+    upon_text = ObjectProperty(None)
+    upon_user_input = ObjectProperty(None)
+    
+    
+    def _on_text(self, *args):
+        if self.upon_text:
+            self.upon_text()
+            
+    def get_value(self):
+        s: str = self.ids.text_input.text 
+        s = s.replace(',', '')
+        return float(s or 0)
+    
+    def set_value(self, val):
+        self.ids.text_input.text = val
+        return
+
+      
+      
+class CustomTextInput(TextInput):
+    upon_user_input = ObjectProperty(None)  # Property to handle user input
+
+    def insert_text(self, substring, from_undo=False):
+        super().insert_text(substring, from_undo)
+        if not from_undo and self.upon_user_input:
+            self.upon_user_input(self.text)
+            
+    # Does not exist but should be implemented
+    # def delete_text(self, index, length, from_undo=False):
+    #     super().delete_text(index, length, from_undo)
+    #     if not from_undo and self.upon_user_input:
+    #         self.upon_user_input(self.text)
+    
       
         
 class PressureEntry(VariableEntry):
     name = 'Pressure'
-    var = 'p'
-    SI = 'bar'
-    UNITS = {
-        'mbar': 1e-3, 
-        'bar': 1, 
-        'psi': 1, 
-        'atm': 1,
-        }
+    UNITS: list[Unit] = [
+        BAR,
+        MILIBAR,
+        KILOBAR,
+    ]
     
 class VolumeEntry(VariableEntry):
     name = 'Volume'
-    var = 'V'
-    SI = 'm3'
-    UNITS = {
-        'L': 1e-3, 
-        'mm3': 1e-9,
-        'cm3': 1e-6,
-        'dm3': 1e-3,
-        'm3': 1, 
-        # 'cc': 1, 
-        # 'gal': 1,
-        }
+    UNITS: list[Unit] = [
+        CUBIC_METER,
+        LITRE,
+        MILILITRE,
+        MICROLITRE,
+    ]
     
 class AmountEntry(VariableEntry):
     name = 'Amount'
-    var = 'n'
-    SI = 'mol'
-    UNITS = {
-        'mol': 1,
-        'molecules': 6.22e-23,
-    }
+    UNITS: list[Unit] = [
+        MOLE,
+        # MILIMOLE,
+        # MICROMOLE,
+        # MOLECULE,
+    ]
         
 class TemperatureEntry(VariableEntry):
     name = 'Temperature'
-    var = 'T'
-    SI = 'K'
-    UNITS = {
-        'K': 1,
-        'C': 2,  # this doesn't actually work yet
-    }
+    UNITS = [
+        KELVIN,
+        CELSIUS,
+        FAHRENHEIT,
+    ]
 
 class AbsorbanceEntry(VariableEntry):
     name = 'Absorbance'
-    var = 'A'
-    SI = 'au'
-    UNITS = {
-        'au': 1,
-        'C': 2,  # this doesn't actually work yet
-    }
+    UNITS = [
+        ABSORBANCE_UNIT,
+        # MILIAU,
+    ]
     
 class ConcentrationEntry(VariableEntry):
     name = 'Concentration'
-    var = 'c'
-    SI = 'M'
-    UNITS = {
-        'M': 1,
-        'mM': 1e-3,  # this doesn't actually work yet
-    }
+    UNITS = [
+        MOLAR,
+        # MILIMOLAR,
+        # MICROMOLAR,
+        # PICOMOLAR,
+    ]
     
 class ExtinctionCoefficientEntry(VariableEntry):
     name = 'Extinction Coefficient'
-    var = 'e'
-    SI = 'x'
-    UNITS = {
-        'x': 1,
-        'C': 2,  # this doesn't actually work yet
-    }
+    UNITS: list[Unit] = [
+        ABSORPTIVITY_PER_CENTIMETER,
+        # ABSORPTIVITY_PER_METER,
+    ]
     
-class LengthEntry(VariableEntry):
-    name = 'Length'
-    var = 'L'
-    SI = 'm'
-    UNITS = {
-        'm': 1,
-        'mm': 1e-3,  # this doesn't actually work yet
-    }
+class DistanceEntry(VariableEntry):
+    name = 'Distance'
+    UNITS = [
+        METER,
+        # MILIMETER,
+        # KILOMETER,
+        # MICROMETER,
+        # NANOMETER,
+    ]
     
 class MassEntry(VariableEntry):
     name = 'Mass'
-    var = 'm'
-    SI = 'kg'
-    UNITS = {
-        'kg': 1,
-        'g': 1e-3,
-        'mg': 1e-6,
-    }
+    UNITS = [
+        KILOGRAM,
+        # GRAM,
+        # MILIGRAM,
+        # TON,
+        # POUND,
+    ]
     
 class MolarMassEntry(VariableEntry):
     
     name = 'MolarMass'
-    var = 'M'
-    SI = 'g/mol'
-    UNITS = {
-        'g/mol': 1,
-        'kDa':  1e3,
-        'bp': 650,
-        'kb': 650e3,
-    }
+    UNITS = [
+        # KILOGRAM_PER_MOLE,
+        # GRAM_PER_MOLE,
+        DALTON,
+        # KILODALTON,
+        # BASEPAIRS,
+        # KILOBASEPAIRS,
+    ]
     
 if __name__ == "__main__":
     from kivy.app import App
@@ -215,10 +225,30 @@ if __name__ == "__main__":
     class MyApp(App):
         def build(self):
             
+            # return Button()
+            
+            # return VolumeEntry()
+            
             layout = BoxLayout(orientation='vertical')
-            layout.add_widget(VariableEntry())
-            layout.add_widget(VariableEntry(active=True))
+            layout.add_widget(VolumeEntry())
+            layout.add_widget(VolumeEntry(active=True, value=8))
             return layout
         
     app = MyApp()
     app.run()
+    
+    
+    # from kivy.config import Config
+    # from kivy.app import App
+    # from kivy.uix.label import Label
+
+    # # Set the window size
+    # Config.set('graphics', 'width', '300')
+    # Config.set('graphics', 'height', '600')
+
+    # class MyApp(App):
+    #     def build(self):
+    #         return Label(text="Hello, World!")
+
+    # if __name__ == '__main__':
+    #     MyApp().run()

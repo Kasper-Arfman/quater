@@ -4,6 +4,7 @@ if __name__ == '__main__':
 
 from kivy.properties import NumericProperty, ObjectProperty, DictProperty
 from kivy.uix.boxlayout import BoxLayout
+from kivy.uix.button import Button
 from kivy.lang import Builder
 from models.variables import (
     AbsorbanceEntry, 
@@ -11,7 +12,7 @@ from models.variables import (
     BoxLayout, 
     ConcentrationEntry, 
     ExtinctionCoefficientEntry, 
-    LengthEntry, 
+    DistanceEntry, 
     MassEntry, 
     MolarMassEntry, 
     PressureEntry, 
@@ -33,7 +34,7 @@ class Quater(BoxLayout):
     def on_kv_post(self, base_widget):
         self.variables = [obj() for obj in self.ENTRIES]
         for variable_entry in self.variables:
-            self.vars[variable_entry.var] = variable_entry.default
+            # self.vars[variable_entry.var] = variable_entry.default
             self.ids.entry_field.add_widget(variable_entry)
             
         self.select(variable_entry)
@@ -54,7 +55,7 @@ class Quater(BoxLayout):
     
     
     def register(self):
-        return [v.get() for v in self.variables]
+        return [v.value for v in self.variables]
     
     def solve(self):
         raise NotImplementedError('Please implement a solve method for this function')
@@ -69,7 +70,9 @@ class Quater(BoxLayout):
         functions = self.solvers()
         result = functions[i](*values)
         
-        self.selected.set(result)
+        # self.selected.set_text(result)
+        self.selected.value = result
+        self.selected.update_value()
         return
 
 
@@ -107,7 +110,7 @@ class UVvis(Quater):
         AbsorbanceEntry,
         ConcentrationEntry,
         ExtinctionCoefficientEntry,
-        LengthEntry,
+        DistanceEntry,
     ]
 
     # def solve(self, selected: VariableEntry):
@@ -135,6 +138,9 @@ class UVvis(Quater):
             lambda A, c, e, _:  A / (c * e),
         ]
 
+
+
+class SolveButton(Button): ...
 
 
 class Concentration(Quater):

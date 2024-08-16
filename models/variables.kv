@@ -1,6 +1,5 @@
 #:kivy 2.0.0
 <VariableEntry>:
-    unit: root.SI
     active: False
 
     orientation: 'horizontal'
@@ -70,13 +69,15 @@
             VarEntryInput:
                 id: var_qty
                 disabled: root.active
-                # on_text:
-                #     root.register()
+
+                # upon_text: root.register
+                upon_user_input: root.upon_user_input
+
 
             VarEntryUnitButton:
-                text: root.unit
+                text: root.unit.name if root.unit else 'Error'
                 on_press:
-                    root.select_unit()
+                    root.on_unit_button()
 
 <VarEntryTitle@Label>:
     # Font Styling
@@ -90,45 +91,62 @@
     # size_hint_x: 0.5
     # text: str(checkbox.active)
 
-<VarEntryInput@TextInput>:
-    input_type: 'number'
-    input_filter: 'float'
-    multiline: False
-
-    # Text styling
-    font_size: '18sp'
-    halign: 'right'
-    padding: [20, 0]
-    
-    padding_y: [self.height / 2.0 - (self.line_height / 2.0) * len(self._lines), 0]  # center vertically
-
-    # Background and border
-    background_color: 0, 0, 0, 0
+<VarEntryInput>:
+    # text: ''
     canvas.before:
         Color:
-            rgba: 0.0, 0.0, 0.0, 1
+            rgba: (0, 0, 0, 0) if root.disabled else root.background_color
         RoundedRectangle:
             pos: self.pos
             size: self.size
-            radius: [12]
+            radius: [root.radius]
         Color:
-            rgba: .0, .9, .9, 1
+            rgba: (0, 0, 0, 0) if root.disabled else root.border_color
         Line:
-            width: 1
-            rounded_rectangle: self.x, self.y, self.width, self.height, root.height/4 ##, 10, 10, 10
-        Color:
-            rgba: 1, 1, 1, 1  # set the color of input text
+            width: root.border_width
+            rounded_rectangle: (self.x, self.y, self.width, self.height, root.radius)
+
+    CustomTextInput:
+        id: text_input
+
+        # size_hint: None, None
+        # size: self.size
+
+
+        input_type: 'number'
+        input_filter: 'float'
+        multiline: False
+        disabled: root.disabled
+
+        # Text styling
+        # text: root.text
+        font_size: '18sp'
+        halign: 'right'
+        padding: [20, 0]
+        padding_y: [self.height / 2.0 - (self.line_height / 2.0) * len(self._lines), 0]  # center vertically
+
+        # Background and border
+        background_color: 0, 0, 0, 0
+        foreground_color: root.foreground_color
+        disabled_foreground_color: 0.2, 0.2, 0.2, 1
+
+        cursor_color: root.cursor_color
+
+        # Callbacks
+        upon_user_input: root.upon_user_input
+
+
 
 
 <VarEntryUnitButton@Button>:
     # id: var_unit
     # text: root.unit
     size_hint: None, None,
-    size: dp(100), dp(50)
+    size: dp(80), dp(40)  # 50
 
     font_size: 17
 
-    background_color: 0,0,0,0
+    background_color: 2,0,0,0
     canvas.before:
         Color:
             rgba: (.0,.65,.65, 1) if self.state=='normal' else (0,.85,.85,1)
@@ -169,6 +187,8 @@
     size_hint_y: None
     height: 65
     font_size: 18
+
+    text: root.unit.name
     
     background_color: 0,0,0,0
     canvas.before:

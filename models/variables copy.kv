@@ -1,0 +1,220 @@
+#:kivy 2.0.0
+<VariableEntry>:
+    unit: root.SI
+    active: False
+
+    orientation: 'horizontal'
+    size_hint_y: None
+    height: self.minimum_height
+
+    spacing: 8
+
+    Button:
+        id: toggle_button
+        text: ''
+        size_hint: None, None
+        size: 40, 40
+        pos_hint: {'center_y': 0.5}
+
+        background_color: 0, 0, 0, 0
+        background_normal: ''
+
+
+        canvas.before:
+            Color:
+                rgba: (0.1, 1.0, 0.4, 1) if root.active else (0.2, 0.2, 0.2, 1)
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [self.height/2]
+            Color:
+                rgba: (0.7, 1.0, 0.7, 1) if root.active else (0.8, 0.8, 0.8, 1)
+            Line:
+                width: 2
+                rounded_rectangle: self.x, self.y, self.width, self.height, self.height/2
+
+
+    BoxLayout:
+        orientation: 'vertical'
+        size_hint_y: None
+        height: self.minimum_height
+        color_default: (0.0, 0.7, 0.7, 1)
+        color_selected: (0.0, 0.95, 0.95, 1)
+        color: (0.0, 0.7, 0.7, 1)
+        spacing: 5
+        padding: 12
+        
+        canvas.before:
+            Color:
+                rgba: (0.0, 0.65, 0.35, 1) if root.active else (0.2, 0.2, 0.2, 1)
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [20]
+            Color:
+                rgba: (0.0, 0.7, 0.7, 1)
+            Line:
+                width: 1
+                rounded_rectangle: self.x, self.y, self.width, self.height, 20
+
+        VarEntryTitle:
+            text: root.name
+
+        BoxLayout:
+            orientation: 'horizontal'
+            spacing: 10
+
+            size_hint_y: None
+            height: self.minimum_height
+
+            VarEntryInput:
+                id: var_qty
+                disabled: root.active
+
+                # background_color: 0, 0, 0, 1
+                # radius: [30,]
+
+                # on_text:
+                #     root.register()
+
+            VarEntryUnitButton:
+                text: root.unit
+                on_press:
+                    root.select_unit()
+
+<VarEntryTitle@Label>:
+    # Font Styling
+    size_hint: None, None
+    size: self.texture_size
+    font_size: 18
+    color: 0.95, 0.95, 0.95, 1
+
+
+<VarEntrySymbol@Label>:
+    # size_hint_x: 0.5
+    # text: str(checkbox.active)
+
+# <VarEntryInput@TextInput>:
+#     input_type: 'number'
+#     input_filter: 'float'
+#     multiline: False
+
+#     # Text styling
+#     font_size: '18sp'
+#     halign: 'right'
+#     padding: [20, 0]
+
+#     cursor_color: 0, 1, 0, 1
+    
+#     padding_y: [self.height / 2.0 - (self.line_height / 2.0) * len(self._lines), 0]  # center vertically
+
+#     # Background and border
+#     background_color: 0, 0, 0, 0
+#     canvas.before:
+#         Color:
+#             rgba: 0.0, 0.0, 0.0, 1
+#         RoundedRectangle:
+#             pos: self.pos
+#             size: self.size
+#             radius: [12]
+#         Color:
+#             rgba: .0, .9, .9, 1
+#         Line:
+#             width: 1
+#             rounded_rectangle: self.x, self.y, self.width, self.height, root.height/4 ##, 10, 10, 10
+#         Color:
+#             rgba: 1, 1, 1, 1  # set the color of input text
+
+
+<VarEntryInput>:
+    canvas.before:
+        Color:
+            rgba: root.background_color
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [root.radius]
+        Color:
+            rgba: root.border_color
+        Line:
+            width: root.border_width
+            rounded_rectangle: (self.x, self.y, self.width, self.height, root.radius)
+
+    TextInput:
+        input_type: 'number'
+        input_filter: 'float'
+        multiline: False
+        disabled: root.disabled
+
+        # Text styling
+        font_size: '18sp'
+        halign: 'right'
+        padding: [20, 0]
+        padding_y: [self.height / 2.0 - (self.line_height / 2.0) * len(self._lines), 0]  # center vertically
+
+        # Background and border
+        background_color: 0, 0, 0, 0
+        foreground_color: root.foreground_color
+        cursor_color: root.cursor_color
+
+
+
+
+<VarEntryUnitButton@Button>:
+    # id: var_unit
+    # text: root.unit
+    size_hint: None, None,
+    size: dp(100), dp(50)
+
+    font_size: 17
+
+    background_color: 0,0,0,0
+    canvas.before:
+        Color:
+            rgba: (.0,.65,.65, 1) if self.state=='normal' else (0,.85,.85,1)
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [root.height/4,]
+        Color:
+            rgba: .0, .0, .0, 1
+        Line:
+            width: 1
+            rounded_rectangle: self.x, self.y, self.width, self.height, root.height/4
+
+<SelectUnitPopup>:
+    size_hint: .9, .9
+
+    title: 'Select a unit:'
+    title_size: 23
+
+    ScrollView:
+        do_scroll_y: True
+
+        StackLayout:
+            # size: root.size
+
+            id: layout
+
+            size_hint_y: None
+            height: self.minimum_height
+
+
+            orientation: 'lr-tb'
+            spacing: 10
+            padding: 10
+
+
+<PopupButton>:
+    size_hint_y: None
+    height: 65
+    font_size: 18
+    
+    background_color: 0,0,0,0
+    canvas.before:
+        Color:
+            rgba: (.0,.7,.7,1) if self.state=='normal' else (0,.85,.85,1)
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [root.height/2,]
