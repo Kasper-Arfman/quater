@@ -1,7 +1,7 @@
 if __name__ == '__main__':
     import sys
     sys.path.append(r'C:\Users\arfma005\GitHub\quater')
-
+from os import path
 from kivy.properties import NumericProperty, ObjectProperty, DictProperty
 from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.button import Button
@@ -26,7 +26,8 @@ from models.variables import (
  - We also might want a custom name such as "length" for a DistanceUnit
 """
 
-Builder.load_file('models\quater.kv')
+# Builder.load_file('models\quater.kv')
+Builder.load_file(path.join(path.dirname(__file__), 'quater.kv'))
 
 class Quater(BoxLayout):
     name: str

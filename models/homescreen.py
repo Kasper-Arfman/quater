@@ -5,11 +5,13 @@ if __name__ == '__main__':
 from kivy.uix.button import Button
 from kivy.uix.screenmanager import Screen, ScreenManager
 from kivy.lang import Builder
+from os import path
 
 from models.variables import Button
 from models.quater import Quater
     
-Builder.load_file('models\homescreen.kv')
+    
+Builder.load_file(path.join(path.dirname(__file__), 'homescreen.kv'))
 
 
 class HomeScreen(Screen):

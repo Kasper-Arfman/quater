@@ -2,6 +2,7 @@ if __name__ == '__main__':
     import sys
     sys.path.append(r'C:\Users\arfma005\GitHub\quater')
     
+from os import path
 from kivy.config import Config
 Config.set('graphics', 'width', '327')
 Config.set('graphics', 'height', '720')
@@ -15,7 +16,8 @@ from kivy.lang import Builder
 
 from units import *
 
-Builder.load_file(r"models\variables.kv")
+# Builder.load_file(r"models\variables.kv")
+Builder.load_file(path.join(path.dirname(__file__), 'variables.kv'))
 
 class PopupButton(Button):
     unit: Unit = ObjectProperty(MILIBAR)
