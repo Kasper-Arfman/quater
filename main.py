@@ -7,13 +7,20 @@ from kivy.properties import NumericProperty, ObjectProperty, StringProperty
 from kivy.uix.screenmanager import Screen, ScreenManager
 from kivy.config import Config
 
+
+scalef = 0.35
+w = str(int(scalef * 1080))
+h = str(int(scalef * 2400))
+
+
+
+Config.set('graphics', 'width', w)
+Config.set('graphics', 'height', h)
+    
+    
 from models.homescreen import HomeScreen
 from models.quater import GasLaw, Quater, UVvis, Concentration
 from models.variables import *
-
-Config.set('graphics', 'width', '327')
-Config.set('graphics', 'height', '720')
-    
     
 class MainApp(App):
     def build(self):

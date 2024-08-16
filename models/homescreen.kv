@@ -2,35 +2,36 @@
 <HomeScreen>:
     BoxLayout:
         orientation: 'vertical'
-        spacing: 10
-        padding: 20
+        spacing: dp(10)
+        padding: dp(20)
 
         HomeScreenHeader:
 
         ScrollView:
             do_scroll_y: True
-
-            # Populated by models/homescreen.py > HomeScreen
-            # list[HomeScreenButton]
             BoxLayout:
+                id: quater_list
                 size_hint_y: None
                 height: self.minimum_height
-                spacing: 10
-                id: quater_list
+                spacing: dp(10)
+                
                 orientation: 'vertical'
+
+                # <HomeScreenButtons added programmatically>
+
 
 <HomeScreenHeader@Label>:
     size_hint_y: None
-    height: 70
+    height: dp(70)
 
     text: 'Select Quater:'
     color: .95, .95, .95, 1
-    font_size: 23
+    font_size: sp(23)
 
 <HomeScreenButton>:
     size_hint_y: None
-    height: 65
-    font_size: 18
+    height: dp(65)
+    font_size: sp(18)
     
     background_color: 0,0,0,0
     canvas.before:
@@ -41,7 +42,7 @@
             size: self.size
             radius: [root.height/2,]
         Color:
-            rgba: (.0,.75,.75,1) if self.state=='normal' else (0,.85,.85,1)
+            rgba: (0, .75, .75, 1) if self.state=='normal' else (0, .85, .85, 1)
         Line:
-            width: 1.5
+            width: dp(1.5)
             rounded_rectangle: self.x, self.y, self.width, self.height, self.height/2

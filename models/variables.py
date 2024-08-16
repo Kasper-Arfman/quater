@@ -4,8 +4,8 @@ if __name__ == '__main__':
     
 from os import path
 from kivy.config import Config
-Config.set('graphics', 'width', '327')
-Config.set('graphics', 'height', '720')
+# Config.set('graphics', 'width', '327')
+# Config.set('graphics', 'height', '720')
 
 from kivy.uix.button import Button
 from kivy.uix.popup import Popup

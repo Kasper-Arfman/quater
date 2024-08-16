@@ -6,14 +6,14 @@
     size_hint_y: None
     height: self.minimum_height
 
-    spacing: 8
+    spacing: dp(8)
 
     # Toggle butotn
     Button:
         id: toggle_button
         text: ''
         size_hint: None, None
-        size: 40, 40
+        size: dp(40), dp(40)
         pos_hint: {'center_y': 0.5}
 
         background_color: 0, 0, 0, 0
@@ -31,7 +31,7 @@
             Color:
                 rgba: (0.85, 0.8, 0.7, 1) if root.active else (0.7, 0.7, 0.7, 1)
             Line:
-                width: 2
+                width: dp(2)
                 rounded_rectangle: self.x, self.y, self.width, self.height, self.height/2
 
     # Right panel
@@ -42,8 +42,8 @@
         # color_default: (0.2, 0.2, 0.2, 1)
         # color_selected: (0.0, 0.95, 0.95, 1)
         # color: (0.0, 0.7, 0.7, 1)
-        spacing: 5
-        padding: 12
+        spacing: dp(5)
+        padding: dp(12)
         
         canvas.before:
             Color:
@@ -52,14 +52,14 @@
             RoundedRectangle:
                 pos: self.pos
                 size: self.size
-                radius: [20]
+                radius: [root.height/4]
             Color:
                 # rgba: (0.7, 1.0, 0.7, 1) if root.active else (0.0, 0.7, 0.7, 1)
                 rgba: (0.2, 0.75, 0.5, 1) if root.active else (0.0, 0.7, 0.7, 1)
                 
             Line:
-                width: 1.5
-                rounded_rectangle: self.x, self.y, self.width, self.height, 20
+                width: dp(1.5)
+                rounded_rectangle: self.x, self.y, self.width, self.height, root.height/4
 
         # Title
         VarEntryTitle:
@@ -67,7 +67,7 @@
 
         BoxLayout:
             orientation: 'horizontal'
-            spacing: 10
+            spacing: dp(10)
 
             size_hint_y: None
             height: self.minimum_height
@@ -92,7 +92,7 @@
     # Font Styling
     size_hint: None, None
     size: self.texture_size
-    font_size: 18
+    font_size: sp(18)
     color: 0.95, 0.95, 0.95, 1
 
 
@@ -131,7 +131,7 @@
         # text: root.text
         font_size: '18sp'
         halign: 'right'
-        padding: [20, 0]
+        padding: [dp(20), 0]
         padding_y: [self.height / 2.0 - (self.line_height / 2.0) * len(self._lines), 0]  # center vertically
 
         # Background and border
@@ -153,7 +153,7 @@
     size_hint: None, None,
     size: dp(80), dp(40)  # 50
 
-    font_size: 17
+    font_size: sp(17)
 
     background_color: 2,0,0,0
     canvas.before:
@@ -166,14 +166,14 @@
         Color:
             rgba: .0, .0, .0, 1
         Line:
-            width: 1
+            width: dp(1)
             rounded_rectangle: self.x, self.y, self.width, self.height, root.height/4
 
 <SelectUnitPopup>:
     size_hint: .9, .9
 
     title: 'Select a unit:'
-    title_size: 23
+    title_size: sp(23)
 
     ScrollView:
         do_scroll_y: True
@@ -188,14 +188,14 @@
 
 
             orientation: 'lr-tb'
-            spacing: 10
-            padding: 10
+            spacing: dp(10)
+            padding: dp(10)
 
 
 <PopupButton>:
     size_hint_y: None
-    height: 65
-    font_size: 18
+    height: dp(65)
+    font_size: sp(18)
 
     text: root.unit.name
     
