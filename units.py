@@ -1,6 +1,5 @@
 class Unit:
     name: str
-    
     def __init__(self, name, factor=None):
         self.name = name
         self.factor = factor
@@ -8,19 +7,12 @@ class Unit:
     def to_SI(self, F):
         if self.factor:
             return F * self.factor
-        
-        
         return F
     
     def from_SI(self, C):
         if self.factor:
             return C / self.factor
-        
         return C
-
-
-
-
 
 
 """ ===== PRESSURE (Pascal) ====="""
@@ -53,7 +45,6 @@ if True:
     ATMOSPHERE = UnitAtmosphere('Atm')
     
     PRESSURES = [PASCAL, KILOPASCAL, BAR, MILIBAR, KILOBAR, ATMOSPHERE]
-    
     
     
 """ ===== VOLUME (m3) ====="""
@@ -100,7 +91,6 @@ if True:
 
     class UnitFahrenheit(TemperatureUnit): ...
 
-
     KELVIN = UnitKelvin(name='K')
     CELSIUS = UnitCelsius(name='C')
     FAHRENHEIT = UnitFahrenheit(name='F')
@@ -112,14 +102,12 @@ if True:
 if True:
     class AbsorbanceUnit(Unit): ...
     
-    
-    class UnitAbsorbanceUnit(AbsorbanceUnit):
-        ...
+    class UnitAbsorbanceUnit(AbsorbanceUnit): ...
         
-        
-    ABSORBANCE_UNIT = UnitAbsorbanceUnit(name='A.U.')
+    ABSORBANCE_UNIT = UnitAbsorbanceUnit(name='AU')
+    MILIAU = UnitAbsorbanceUnit('mAU', factor=1e-3)
     
-    ABSORBANCES = [ABSORBANCE_UNIT]
+    ABSORBANCES = [ABSORBANCE_UNIT, MILIAU]
 
 
 """ ===== CONCENTRATION (mol/m3) ====="""
@@ -137,14 +125,26 @@ if True:
     
     MOL_PER_CUBE = UnitConcentration(name='mol/m3')
     
-    MOLAR = UnitMolarity(name='M')
+    MOLAR = UnitMolarity(name='mol/L')
     MILIMOLAR = UnitMolarity(name='mM', factor=1e-3)
     MICROMOLAR = UnitMolarity(name='uM', factor=1e-6)
     NANOMOLAR = UnitMolarity(name='nM', factor=1e-9)
     PICOMOLAR = UnitMolarity(name='pM', factor=1e-12)
     
-    
     CONCENTRATIONS = [MOL_PER_CUBE, MOLAR, MILIMOLAR, MICROMOLAR, NANOMOLAR, PICOMOLAR]
+
+
+""" ===== MASS CONCENTRATION (kg/m3) ====="""
+if True:
+        class MassConcentrationUnit(Unit): ...
+        
+        class UnitMassConcentration(MassConcentrationUnit): ...
+        
+        class UnitKgPerLitre(UnitMassConcentration): ...
+        
+        G_PER_LITRE = UnitKgPerLitre(name='g/L')
+        NG_PER_MICROLITRE = UnitKgPerLitre(name='ng/uL', factor=1e-3)
+        WEIGHT_PERCENT = UnitKgPerLitre('% (w/v)', factor=1e+1)
 
 
 """ ===== EXTINCTION (m2/mol) ====="""
@@ -193,7 +193,7 @@ if True:
     KILOGRAM  = UnitGram(name='kg')
     GRAM      = UnitGram(name='g',  factor=1e-3)
     MILIGRAM  = UnitGram(name='mg', factor=1e-6)
-    # MICROGRAM = UnitGram(name='ug', factor=1e-6)
+    MICROGRAM = UnitGram(name='ug', factor=1e-9)
     
     MASSES = [KILOGRAM, GRAM, MILIGRAM]
 

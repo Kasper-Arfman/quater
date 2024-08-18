@@ -1,55 +1,41 @@
 if __name__ == '__main__':
+    from kivy.config import Config
     import sys
     sys.path.append(r'C:\Users\arfma005\GitHub\quater')
+    Config.set('graphics', 'width', '327')
+    Config.set('graphics', 'height', '720') 
+    
 from os import path
 from kivy.properties import NumericProperty, ObjectProperty, DictProperty
 from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.button import Button
 from kivy.lang import Builder
-from models.variables import (
-    AbsorbanceEntry, 
-    AmountEntry, 
-    BoxLayout, 
-    ConcentrationEntry, 
-    ExtinctionCoefficientEntry, 
-    DistanceEntry, 
-    MassEntry, 
-    MolarMassEntry, 
-    PressureEntry, 
-    TemperatureEntry, 
-    VariableEntry, 
-    VolumeEntry
-)
+from models.variables import factory, VariableEntry
+from units import *
 
-"""TODO:
- - Pass various units as a paramter, because we might not want to display all of them
- - We also might want a custom name such as "length" for a DistanceUnit
-"""
-
-# Builder.load_file('models\quater.kv')
 Builder.load_file(path.join(path.dirname(__file__), 'quater.kv'))
+
 
 class Quater(BoxLayout):
     name: str
-    ENTRIES = []
-    vars = DictProperty({'R': 8.314})
-    selected = ObjectProperty(None)
+    variables: list[VariableEntry] = [
+        factory('Var', [MILIAU], default=0.99),
+        factory('Var', [ABSORBANCE_UNIT], default=0.79)
+    ]
+    default_selected = 1  # index which variable to select
     
-    variables: list[VariableEntry]
-
+    selected: VariableEntry = ObjectProperty(None)
     def on_kv_post(self, base_widget):
-        self.variables = [obj() for obj in self.ENTRIES]
+        self.variables = [obj() for obj in self.variables]
         for variable_entry in self.variables:
             self.ids.entry_field.add_widget(variable_entry)
-            
-        self.select(variable_entry)
+        self.select(self.variables[self.default_selected])
         
     def select(self, variable: VariableEntry):
         if self.selected:
             self.selected.active = False
         self.selected = variable
         self.selected.active = True
-    
     
     def on_touch_down(self, touch):
         """Select variable on user touch"""
@@ -81,12 +67,13 @@ class Quater(BoxLayout):
 
 class GasLaw(Quater):
     name='Gas Law'
-    ENTRIES = [
-        PressureEntry,
-        VolumeEntry,
-        AmountEntry,
-        TemperatureEntry,
+    variables = [
+        factory('Pressure', [MILIBAR, PASCAL], default=1.00),
+        factory('Volume', [LITRE, CUBIC_METER]),
+        factory('Amount', [MOLE, MOLECULE]),
+        factory('Temperature', [KELVIN, CELSIUS], default=298)
     ]
+    default_selected = 0
         
     def solvers(self):
         R = 8.314
@@ -100,11 +87,11 @@ class GasLaw(Quater):
 
 class UVvis(Quater):
     name = 'UV/vis'
-    ENTRIES = [
-        AbsorbanceEntry,
-        ConcentrationEntry,
-        ExtinctionCoefficientEntry,
-        DistanceEntry,
+    variables = [
+        factory('Absorbance', [ABSORBANCE_UNIT, MILIAU], default=0.10),
+        factory("Concentration", [MICROMOLAR, NANOMOLAR, MILIMOLAR], default=1.00),
+        factory("Extinction Coefficient", [ABSORPTIVITY_PER_CENTIMETER], default=100_000),
+        factory("Path Length", [CENTIMETER, METER], default=1.00)
     ]
     
     def solvers(self):
@@ -118,12 +105,13 @@ class UVvis(Quater):
 
 class Concentration(Quater):
     name = 'Concentration'
-    ENTRIES = [
-        MassEntry,
-        MolarMassEntry,
-        ConcentrationEntry,
-        VolumeEntry,
+    variables = [
+        factory('Mass', [GRAM, MILIGRAM], default=37.28),
+        factory('Molar Mass', [G_PER_MOL, DALTON, KILODALTON, BP, KB], default=74.55),
+        factory('Concentration', [MOLAR, MILIMOLAR, MICROMOLAR, NANOMOLAR], default=1),
+        factory('Volume', [MILILITRE, MICROLITRE, LITRE, CUBIC_METER], default=500),
     ]
+    default_selected = 0
     
     def solvers(self):
         return [
@@ -131,6 +119,23 @@ class Concentration(Quater):
             lambda m, _, c, V:  m / (c * V),
             lambda m, M, _, V:  m / (M * V),
             lambda m, M, c, _:  m / (M * c),        
+        ]
+        
+        
+class WeightConcentration(Quater):
+    name = 'Weight Concentration'
+    variables = [
+        factory('Weight Concentration', [G_PER_LITRE, NG_PER_MICROLITRE, WEIGHT_PERCENT], default=1),
+        factory('Molar Mass', [G_PER_MOL, DALTON, KILODALTON, BP, KB], default=1),
+        factory('Concentration', [MOLAR, MILIMOLAR, MICROMOLAR, NANOMOLAR], default=1),
+    ]
+    default_selected = 2
+    
+    def solvers(self):
+        return [
+            lambda _, M, c:  M * c,
+            lambda g, _, c:  g/c,
+            lambda g, M, _:  g/M,  
         ]
         
               
@@ -141,13 +146,12 @@ class SolveButton(Button): ...
     
 if __name__ == "__main__":
     from kivy.app import App
-    from kivy.config import Config
-    Config.set('graphics', 'width', '327')
-    Config.set('graphics', 'height', '720') 
+    
+
     
     class MyApp(App):
         def build(self):
-            widget = Concentration()
+            widget = UVvis()
             return widget
         
     app = MyApp()

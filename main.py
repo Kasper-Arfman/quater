@@ -1,30 +1,24 @@
-import kivy
 from kivy.app import App
 from kivy.uix.button import Button
-from kivy.uix.popup import Popup
-from kivy.uix.gridlayout import GridLayout
 from kivy.properties import NumericProperty, ObjectProperty, StringProperty
 from kivy.uix.screenmanager import Screen, ScreenManager
 from kivy.config import Config
 
-
-scalef = 0.35
-w = str(int(scalef * 1080))
-h = str(int(scalef * 2400))
-
-
-
-Config.set('graphics', 'width', w)
-Config.set('graphics', 'height', h)
+if __name__ == '__main__':
+    scalef = 0.35
+    w = str(int(scalef * 1080))
+    h = str(int(scalef * 2400))
+    Config.set('graphics', 'width', w)
+    Config.set('graphics', 'height', h)
     
     
 from models.homescreen import HomeScreen
-from models.quater import GasLaw, Quater, UVvis, Concentration
+from models.quater import GasLaw, Quater, UVvis, Concentration, WeightConcentration
 from models.variables import *
     
 class MainApp(App):
     def build(self):
-        quaters: list[Quater] = [GasLaw, UVvis, Concentration]
+        quaters: list[Quater] = [UVvis, WeightConcentration, Concentration]
         return CustomScreenManager(quaters)
 
     

@@ -1,6 +1,9 @@
 if __name__ == '__main__':
     import sys
+    from kivy.config import Config
     sys.path.append(r'C:\Users\arfma005\GitHub\quater')
+    Config.set('graphics', 'width', '327')
+    Config.set('graphics', 'height', '720') 
 
 from kivy.uix.button import Button
 from kivy.uix.screenmanager import Screen, ScreenManager
@@ -9,7 +12,6 @@ from os import path
 
 from models.variables import Button
 from models.quater import Quater
-    
     
 Builder.load_file(path.join(path.dirname(__file__), 'homescreen.kv'))
 
@@ -30,21 +32,15 @@ class HomeScreen(Screen):
         self.sm.transition.direction = 'left'
         self.sm.current = button.text
         
-        
-        
+    
 class HomeScreenButton(Button): ...
 
-    
     
 if __name__ == '__main__':
     from kivy.app import App
     from quater import GasLaw, Concentration
-    from kivy.config import Config
-    Config.set('graphics', 'width', '327')
-    Config.set('graphics', 'height', '720') 
-    
-    def do_nothing(*a):
-        return None
+
+    def do_nothing(*a):  return None
     
     quaters = [GasLaw, Concentration]
     
@@ -56,7 +52,3 @@ if __name__ == '__main__':
         
     app = MyApp()
     app.run()
-    
-    
-    
-    pass

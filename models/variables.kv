@@ -39,9 +39,6 @@
         orientation: 'vertical'
         size_hint_y: None
         height: self.minimum_height
-        # color_default: (0.2, 0.2, 0.2, 1)
-        # color_selected: (0.0, 0.95, 0.95, 1)
-        # color: (0.0, 0.7, 0.7, 1)
         spacing: dp(5)
         padding: dp(12)
         
@@ -95,25 +92,19 @@
     font_size: sp(18)
     color: 0.95, 0.95, 0.95, 1
 
-
-<VarEntrySymbol@Label>:
-    # size_hint_x: 0.5
-    # text: str(checkbox.active)
-
 <VarEntryInput>:
-    # text: ''
     canvas.before:
         Color:
             rgba: (0, 0, 0, 0) if root.disabled else root.background_color
         RoundedRectangle:
             pos: self.pos
             size: self.size
-            radius: [root.radius]
+            radius: [root.height/4]
         Color:
             rgba: (0, 0, 0, 0) if root.disabled else root.border_color
         Line:
             width: root.border_width
-            rounded_rectangle: (self.x, self.y, self.width, self.height, root.radius)
+            rounded_rectangle: (self.x, self.y, self.width, self.height, root.height/4)
 
     CustomTextInput:
         id: text_input
