@@ -46,7 +46,7 @@ jobs:
           printf '\nFinished Succesfully.'
 
           #Connect key with AAB file
-          yes | sudo P4A_RELEASE_KEYSTORE=~/keystores/mykey.keystore P4A_RELEASE_KEYSTORE_PASSWD=123456 P4A_RELEASE_KEYALIAS_PASSWD=123456 P4A_RELEASE_KEYALIAS=myalias buildozer android release
+          yes | P4A_RELEASE_KEYSTORE=~/keystores/mykey.keystore P4A_RELEASE_KEYSTORE_PASSWD=123456 P4A_RELEASE_KEYALIAS_PASSWD=123456 P4A_RELEASE_KEYALIAS=myalias buildozer android release
           printf '\nFinished Succesfully.'
 
       - name: Upload artifacts
