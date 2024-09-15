@@ -1,6 +1,6 @@
 # Tested: 2024/08/05
 # by Kasper Arfman
-name: Release OBB
+name: Release AAB
 on: [push]
 jobs:
   build-android:
@@ -20,7 +20,7 @@ jobs:
 
       # Check if buildozer still requires openjdk version 17.
       # https://buildozer.readthedocs.io/en/latest/installation.html
-      - name: Build OBB
+      - name: Build AAB
         run: |
           export JAVA_HOME=/usr/lib/jvm/temurin-17-jdk-amd64
           export PATH=$JAVA_HOME/bin:$PATH
@@ -49,8 +49,11 @@ jobs:
           yes | P4A_RELEASE_KEYSTORE=~/keystores/mykey.keystore P4A_RELEASE_KEYSTORE_PASSWD='ExamplePassword123' P4A_RELEASE_KEYALIAS_PASSWD='ExamplePassword123' P4A_RELEASE_KEYALIAS=myalias buildozer android release
           printf '\nFinished Succesfully.'
 
+      - name: List bin directory
+        run: ls -R bin/
+
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: package
-          path: bin/*.apk bin/*.aab bin/*.obb
+          name: Signed release
+          path: bin/**/*.aab
