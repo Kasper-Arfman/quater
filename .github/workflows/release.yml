@@ -37,17 +37,17 @@ jobs:
           # yes | buildozer -v android debug
 
           # Create sign key
-          !mkdir ~/keystores
-          !keytool -genkey -v -keystore ~/keystores/mykey.keystore -alias myalias -keyalg RSA -keysize 2048 -validity 10000 -storepass 'ExamplePassword123' -dname "CN=Kasper Arfman, OU=N.A., O=N.A., L=Wageningen, ST=Gelderland, C=NL"
-          !printf '\nFinished Succesfully.'
+          mkdir ~/keystores
+          keytool -genkey -v -keystore ~/keystores/mykey.keystore -alias myalias -keyalg RSA -keysize 2048 -validity 10000 -storepass 'ExamplePassword123' -dname "CN=Kasper Arfman, OU=N.A., O=N.A., L=Wageningen, ST=Gelderland, C=NL"
+          printf '\nFinished Succesfully.'
 
           # convert the sign key
-          !keytool -importkeystore -srckeystore ~/keystores/mykey.keystore -destkeystore ~/keystores/mykey.keystore -deststoretype pkcs12 -srcstorepass 'ExamplePassword123'
-          !printf '\nFinished Succesfully.'
+          keytool -importkeystore -srckeystore ~/keystores/mykey.keystore -destkeystore ~/keystores/mykey.keystore -deststoretype pkcs12 -srcstorepass 'ExamplePassword123'
+          printf '\nFinished Succesfully.'
 
           #Connect key with AAB file
-          !yes | sudo P4A_RELEASE_KEYSTORE=~/keystores/mykey.keystore P4A_RELEASE_KEYSTORE_PASSWD=123456 P4A_RELEASE_KEYALIAS_PASSWD=123456 P4A_RELEASE_KEYALIAS=myalias buildozer android release
-          !printf '\nFinished Succesfully.'
+          yes | sudo P4A_RELEASE_KEYSTORE=~/keystores/mykey.keystore P4A_RELEASE_KEYSTORE_PASSWD=123456 P4A_RELEASE_KEYALIAS_PASSWD=123456 P4A_RELEASE_KEYALIAS=myalias buildozer android release
+          printf '\nFinished Succesfully.'
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
