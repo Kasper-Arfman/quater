@@ -34,20 +34,27 @@ jobs:
           ls /usr/lib/jvm
           printenv | grep JAVA_HOME
 
-          # yes | buildozer -v android debug
-
           # Create sign key
           mkdir ~/keystores
-          keytool -genkey -v -keystore ~/keystores/mykey.keystore -alias myalias -keyalg RSA -keysize 2048 -validity 10000 -storepass 'ExamplePassword123' -dname "CN=Kasper Arfman, OU=N.A., O=N.A., L=Wageningen, ST=Gelderland, C=NL"
-          printf '\nFinished Succesfully.'
+          keytool -genkey -v \
+            -keystore ~/keystores/mykey.keystore \
+            -alias myalias -keyalg RSA -keysize 2048 \
+            -validity 10000 \
+            -storepass ${{ secrets.KEYSTORE_PWD }} \
+            -dname "CN=Kasper Arfman, OU=N.A., O=N.A., L=Wageningen, ST=Gelderland, C=NL"
 
           # convert the sign key
-          keytool -importkeystore -srckeystore ~/keystores/mykey.keystore -destkeystore ~/keystores/mykey.keystore -deststoretype pkcs12 -srcstorepass 'ExamplePassword123'
-          printf '\nFinished Succesfully.'
+          keytool -importkeystore \
+            -srckeystore ~/keystores/mykey.keystore \
+            -destkeystore ~/keystores/mykey.keystore \
+            -deststoretype pkcs12 \
+            -srcstorepass ${{ secrets.KEYSTORE_PWD }}
 
           #Connect key with AAB file
-          yes | P4A_RELEASE_KEYSTORE=~/keystores/mykey.keystore P4A_RELEASE_KEYSTORE_PASSWD='ExamplePassword123' P4A_RELEASE_KEYALIAS_PASSWD='ExamplePassword123' P4A_RELEASE_KEYALIAS=myalias buildozer android release
-          printf '\nFinished Succesfully.'
+          yes | P4A_RELEASE_KEYSTORE=~/keystores/mykey.keystore \
+            P4A_RELEASE_KEYSTORE_PASSWD=${{ secrets.KEYSTORE_PWD }} \
+            P4A_RELEASE_KEYALIAS_PASSWD=${{ secrets.KEYSTORE_PWD }} \
+            P4A_RELEASE_KEYALIAS=myalias buildozer android release
 
       - name: List bin directory
         run: ls -R bin/
