@@ -46,11 +46,11 @@ jobs:
           printf '\nFinished Succesfully.'
 
           #Connect key with AAB file
-          yes | P4A_RELEASE_KEYSTORE=~/keystores/mykey.keystore P4A_RELEASE_KEYSTORE_PASSWD=123456 P4A_RELEASE_KEYALIAS_PASSWD=123456 P4A_RELEASE_KEYALIAS=myalias buildozer android release
+          yes | P4A_RELEASE_KEYSTORE=~/keystores/mykey.keystore P4A_RELEASE_KEYSTORE_PASSWD='ExamplePassword123' P4A_RELEASE_KEYALIAS_PASSWD='ExamplePassword123' P4A_RELEASE_KEYALIAS=myalias buildozer android release
           printf '\nFinished Succesfully.'
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
           name: package
-          path: bin/*.apk
+          path: bin/*.apk bin/*.aab bin/*.obb
