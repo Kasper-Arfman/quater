@@ -3,7 +3,7 @@ import numpy as np
 
 k = 1.380649e-23  # m2 kg s-2 k-1
 pi = 3.1415
-T = 297  # K
+T = 298  # K
 
 # Solvent: Water
 DEN_M = 1000  # kg/m3 
@@ -12,10 +12,11 @@ ETA = 0.89e-3  # Pa.s
 # Sample details
 DEN_S = 1350  # kg/m3
 H = 2e-2  # m
+# H = 90e-3  # m
 
 # Centrifuge settings
-G = 1_000   # rcf
-t = 600000  # seconds
+G = 10_000   # rcf
+t = 10 * 60  # seconds
 
 
 def main():

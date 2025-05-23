@@ -13,12 +13,12 @@ if __name__ == '__main__':
     
     
 from models.homescreen import HomeScreen
-from models.quater import GasLaw, Quater, UVvis, Concentration, WeightConcentration
+from models.quater import GasLaw, Quater, UVvis, Concentration, WeightConcentration, Dilution
 from models.variables import *
     
 class MainApp(App):
     def build(self):
-        quaters: list[Quater] = [UVvis, WeightConcentration, Concentration]
+        quaters: list[Quater] = [UVvis, WeightConcentration, Concentration, Dilution]
         return CustomScreenManager(quaters)
 
     

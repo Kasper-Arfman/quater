@@ -138,7 +138,27 @@ class WeightConcentration(Quater):
             lambda g, M, _:  g/M,  
         ]
         
-              
+
+
+class Dilution(Quater):
+    name = 'Dilution'
+    variables = [
+        factory('Concentration 1', [MOLAR, MILIMOLAR, MICROMOLAR, NANOMOLAR], default=1),
+        factory('Volume 1', [MILILITRE, MICROLITRE, LITRE, CUBIC_METER], default=1),
+        factory('Concentration 2', [MOLAR, MILIMOLAR, MICROMOLAR, NANOMOLAR], default=1),
+        factory('Volume 2', [MILILITRE, MICROLITRE, LITRE, CUBIC_METER], default=1),
+    ]
+    default_selected = 0
+
+    def solvers(self):
+        return [
+            lambda c1, V1, c2, V2:  c2 * V2 / V1,
+            lambda c1, V1, c2, V2:  c2 * V2 / c1,
+            lambda c1, V1, c2, V2:  c1 * V1 / V2,
+            lambda c1, V1, c2, V2:  c1 * V1 / c2,
+        ]
+
+
 class SolveButton(Button): ...
     
     
