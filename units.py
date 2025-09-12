@@ -97,6 +97,23 @@ if True:
     
     TEMPERATURES = [KELVIN, CELSIUS, FAHRENHEIT]
 
+""" ===== TIME (s) ===== """
+if True:
+    class TimeUnit(Unit): ...
+
+    class UnitSecond(TimeUnit): ...
+
+    class UnitMinute(TimeUnit): ...
+
+    class UnitHour(TimeUnit): ...
+
+    SECOND = UnitSecond(name='s')
+    MILISECOND = UnitSecond(name='ms', factor=1e-3)
+    MINUTE = UnitMinute(name='min', factor=60)
+    HOUR = UnitHour(name='h', factor=3600)
+
+    TIMES = [SECOND, MINUTE, HOUR]
+
 
 """ ===== ABSORBANCE (a.u.) ====="""
 if True:
@@ -227,3 +244,17 @@ if True:
     KB = UnitBasePairs(name='kb', factor=1e3)
     
     MOLAR_MASSES = [KG_PER_MOL, G_PER_MOL, DALTON, KILODALTON, BP, KB]
+
+
+""" ===== Viscosity (Pa.s) ===== """
+if True:
+    class ViscosityUnit(Unit): ...
+
+    class UnitPascalSecond(ViscosityUnit): ...
+
+    class UnitCentipoise(ViscosityUnit): ...
+
+    PASCAL_SECOND = UnitPascalSecond(name='Pa.s')
+    CENTIPOISE = UnitCentipoise(name='cP', factor=0.001)
+
+    VISCOSITIES = [PASCAL_SECOND, CENTIPOISE]

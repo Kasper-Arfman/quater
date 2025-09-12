@@ -159,6 +159,33 @@ class Dilution(Quater):
         ]
 
 
+class Diffusion(Quater):
+    name = 'Diffusion'
+    variables = [
+        factory('Distance', [MICROMETER, NANOMETER, METER, CENTIMETER], default=1),
+        factory('Radius', [NANOMETER, MICROMETER], default=75),
+        factory('Time', [MILISECOND, SECOND, MINUTE, HOUR], default=171.80),
+        factory('Viscosity', [CENTIPOISE, PASCAL_SECOND], default=1),
+        factory('Temperature', [KELVIN], default=298.15),
+    ]
+    default_selected = 0
+
+    def solvers(self):
+        d = 1  # dimensional
+        k = 1.38e-23
+        pi = 3.141592653589793
+
+        x = lambda x, r, t, n, T: 6*pi*n*r * x**2 == 2*d*t * k*T
+
+        return [
+            lambda x, r, t, n, T: (2*d*t*k*T / (6*pi*n*r    ))**0.5,
+            lambda x, r, t, n, T:  2*d*t*k*T / (6*pi*n * x**2),
+            lambda x, r, t, n, T:  6*pi*n*r*x**2 / (2*d * k*T),
+            lambda x, r, t, n, T:  2*d*t*k*T / (6*pi * r*x**2),
+            lambda x, r, t, n, T:  6*pi*n*r*x**2 / (2*d*t*k),
+        ]
+
+
 class SolveButton(Button): ...
     
     
