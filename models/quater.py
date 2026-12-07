@@ -106,7 +106,7 @@ class UVvis(Quater):
 class Concentration(Quater):
     name = 'Concentration'
     variables = [
-        factory('Mass', [GRAM, MILIGRAM], default=37.28),
+        factory('Mass', [GRAM, MILIGRAM, MICROGRAM, NANOGRAM], default=37.28),
         factory('Molar Mass', [G_PER_MOL, DALTON, KILODALTON, BP, KB], default=74.55),
         factory('Concentration', [MOLAR, MILIMOLAR, MICROMOLAR, NANOMOLAR], default=1),
         factory('Volume', [MILILITRE, MICROLITRE, LITRE, CUBIC_METER], default=500),

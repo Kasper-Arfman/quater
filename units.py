@@ -47,7 +47,7 @@ if True:
     PRESSURES = [PASCAL, KILOPASCAL, BAR, MILIBAR, KILOBAR, ATMOSPHERE]
     
     
-""" ===== VOLUME (m3) ====="""
+""" ===== VOLUME (m³) ====="""
 if True:
     class VolumeUnit(Unit): ...
     
@@ -61,10 +61,10 @@ if True:
         def from_SI(self, si):
             return super().from_SI(si * 1000)
     
-    CUBIC_METER = UnitCubicMeter(name = 'm3')
+    CUBIC_METER = UnitCubicMeter(name='m³')
     LITRE = UnitLitre(name='L')
     MILILITRE = UnitLitre(name='mL', factor=1e-3)
-    MICROLITRE = UnitLitre(name='uL', factor=1e-6)
+    MICROLITRE = UnitLitre(name='µL', factor=1e-6)
     
     VOLUMES = [CUBIC_METER, LITRE, MILILITRE, MICROLITRE]
 
@@ -127,7 +127,7 @@ if True:
     ABSORBANCES = [ABSORBANCE_UNIT, MILIAU]
 
 
-""" ===== CONCENTRATION (mol/m3) ====="""
+""" ===== CONCENTRATION (mol/m³) ====="""
 if True:
     class ConcentrationUnit(Unit): ...
     
@@ -140,18 +140,18 @@ if True:
         def from_SI(self, si):
             return super().from_SI(si / 1000)
     
-    MOL_PER_CUBE = UnitConcentration(name='mol/m3')
+    MOL_PER_CUBE = UnitConcentration(name='mol/m³')
     
     MOLAR = UnitMolarity(name='mol/L')
     MILIMOLAR = UnitMolarity(name='mM', factor=1e-3)
-    MICROMOLAR = UnitMolarity(name='uM', factor=1e-6)
+    MICROMOLAR = UnitMolarity(name='µM', factor=1e-6)
     NANOMOLAR = UnitMolarity(name='nM', factor=1e-9)
     PICOMOLAR = UnitMolarity(name='pM', factor=1e-12)
     
     CONCENTRATIONS = [MOL_PER_CUBE, MOLAR, MILIMOLAR, MICROMOLAR, NANOMOLAR, PICOMOLAR]
 
 
-""" ===== MASS CONCENTRATION (kg/m3) ====="""
+""" ===== MASS CONCENTRATION (kg/m³) ====="""
 if True:
         class MassConcentrationUnit(Unit): ...
         
@@ -160,11 +160,11 @@ if True:
         class UnitKgPerLitre(UnitMassConcentration): ...
         
         G_PER_LITRE = UnitKgPerLitre(name='g/L')
-        NG_PER_MICROLITRE = UnitKgPerLitre(name='ng/uL', factor=1e-3)
+        NG_PER_MICROLITRE = UnitKgPerLitre(name='ng/µL', factor=1e-3)
         WEIGHT_PERCENT = UnitKgPerLitre('% (w/v)', factor=1e+1)
 
 
-""" ===== EXTINCTION (m2/mol) ====="""
+""" ===== EXTINCTION (m²/mol) ====="""
 if True:    
     class ExtinctionUnit(Unit): ...
     
@@ -177,9 +177,9 @@ if True:
         def from_SI(self, si):
             return super().from_SI(si * 10)
     
-    M2_PER_MOL = UnitExtinction(name='m2/mol')
+    M2_PER_MOL = UnitExtinction(name='m²/mol')
     
-    ABSORPTIVITY_PER_CENTIMETER = MolarPerCm(name='M-1cm-1')
+    ABSORPTIVITY_PER_CENTIMETER = MolarPerCm(name='M⁻¹cm⁻¹')
     
     EXTINCTIONS = [M2_PER_MOL, ABSORPTIVITY_PER_CENTIMETER]
 
@@ -194,7 +194,7 @@ if True:
     DECIMETER  = UnitMeter(name='dm', factor=1e-1)
     CENTIMETER = UnitMeter(name='cm', factor=1e-2)
     MILIMETER  = UnitMeter(name='mm', factor=1e-3)
-    MICROMETER = UnitMeter(name='um', factor=1e-6)
+    MICROMETER = UnitMeter(name='µm', factor=1e-6)
     NANOMETER  = UnitMeter(name='nm', factor=1e-9)
     KILOMETER  = UnitMeter(name='km', factor=1e+3)
     
@@ -210,9 +210,10 @@ if True:
     KILOGRAM  = UnitGram(name='kg')
     GRAM      = UnitGram(name='g',  factor=1e-3)
     MILIGRAM  = UnitGram(name='mg', factor=1e-6)
-    MICROGRAM = UnitGram(name='ug', factor=1e-9)
+    MICROGRAM = UnitGram(name='µg', factor=1e-9)
+    NANOGRAM  = UnitGram(name='ng', factor=1e-12)
     
-    MASSES = [KILOGRAM, GRAM, MILIGRAM]
+    MASSES = [KILOGRAM, GRAM, MILIGRAM, MICROGRAM, NANOGRAM]
 
 
 """ ===== MOLAR MASS (kg/mol) ====="""
