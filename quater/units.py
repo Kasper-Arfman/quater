@@ -4,7 +4,7 @@ Calculations only ever see SI values; units exist at the edges, where numbers ar
 read from or shown to the user. A unit is a linear map ``si = value * factor + offset``,
 optionally scaled by a metric prefix.
 
-Volumes in cups, gallons and the like are US customary units.
+Gallons and fluid ounces are US customary units.
 """
 
 from dataclasses import dataclass, replace
@@ -191,13 +191,8 @@ CUBIC_METER = Unit("m³", "", Dimension.VOLUME)
 CUBIC_FOOT = Unit("ft³", "", Dimension.VOLUME, FOOT_LENGTH**3)
 GALLON = Unit("gal", "gallon", Dimension.VOLUME, GALLON_VOLUME)
 LITER = Unit("L", "liter", Dimension.VOLUME, 1e-3, prefixes=(DECI, MILLI, MICRO, NANO, PICO))
-QUART = Unit("quart", "", Dimension.VOLUME, GALLON_VOLUME / 4)
-PINT = Unit("pint", "", Dimension.VOLUME, GALLON_VOLUME / 8)
-CUP = Unit("cup", "", Dimension.VOLUME, GALLON_VOLUME / 16)
 FLUID_OUNCE = Unit("fl oz", "", Dimension.VOLUME, GALLON_VOLUME / 128)
 CUBIC_INCH = Unit("in³", "", Dimension.VOLUME, INCH_LENGTH**3)
-TABLESPOON = Unit("tbsp", "", Dimension.VOLUME, GALLON_VOLUME / 256)
-TEASPOON = Unit("tsp", "", Dimension.VOLUME, GALLON_VOLUME / 768)
 
 UNITS = tuple(value for value in list(vars().values()) if isinstance(value, Unit))
 
