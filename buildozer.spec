@@ -35,8 +35,11 @@ android.allow_backup = True
 android.release_artifact = aab
 android.extra_manifest_application_arguments = %(source.dir)s/android/application_attributes.txt
 
-# Pinned for reproducible builds; the first release that recommends NDK r28.
-p4a.branch = v2026.05.09
+# Pinned for reproducible builds. The latest release, v2026.05.09, can't install Kivy's
+# dependencies (https://github.com/kivy/python-for-android/issues/3411). Once there is a
+# newer one, set p4a.branch to its tag and remove p4a.commit.
+p4a.branch = develop
+p4a.commit = 9205f9f4ba8596f55dd2842750b42f3b5729ca2f
 
 [buildozer]
 log_level = 2
