@@ -7,17 +7,21 @@ runs:
       with:
         distribution: temurin
         java-version: "17"
-    - uses: actions/setup-python@v7
-      with:
-        python-version: "3.14"
     - shell: bash
       run: |
         sudo apt-get update
         sudo apt-get install -y --no-install-recommends \
           autoconf automake autopoint build-essential ccache cmake gettext git \
           libffi-dev libltdl-dev libncurses-dev libssl-dev libtool patch pkg-config \
-          unzip zip zlib1g-dev
-        pip install buildozer==1.6.0 "cython==0.29.37" setuptools legacy-cgi
+          python3-dev python3-venv unzip zip zlib1g-dev
+
+        # Use the system's Python, like the official Buildozer image does. The one from
+        # actions/setup-python sets LD_LIBRARY_PATH, which also affects the Python that
+        # python-for-android compiles.
+        python3 -m venv "$HOME/.venv"
+        "$HOME/.venv/bin/pip" install buildozer==1.6.0 "cython<3" setuptools wheel
+        echo "VIRTUAL_ENV=$HOME/.venv" >> "$GITHUB_ENV"
+        echo "$HOME/.venv/bin" >> "$GITHUB_PATH"
 
     # Left to itself, Buildozer installs the newest build tools, even if they are a preview.
     # That makes builds unpredictable, and fails because it misspells the names of previews.

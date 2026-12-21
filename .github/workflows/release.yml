@@ -40,11 +40,11 @@ jobs:
           fi
 
       - name: Build AAB for Google Play
-        run: yes | buildozer android release
+        run: bash tools/run_buildozer.sh android release
       - name: Build APK for direct installation
         env:
           APP_ANDROID_RELEASE_ARTIFACT: apk # overrides buildozer.spec
-        run: yes | buildozer android release
+        run: bash tools/run_buildozer.sh android release
       - uses: ./.github/actions/verify-apk
 
       - uses: actions/upload-artifact@v7

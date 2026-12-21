@@ -30,7 +30,7 @@ jobs:
           key: buildozer-${{ hashFiles('buildozer.spec', '.github/actions/setup-buildozer/action.yml') }}
 
       - name: Build debug APK
-        run: yes | buildozer android debug
+        run: bash tools/run_buildozer.sh android debug
       - uses: ./.github/actions/verify-apk
       - uses: actions/upload-artifact@v7
         with:
