@@ -12,7 +12,7 @@
 
 Lab work keeps coming back to the same few relations: C₁V₁ = C₂V₂, Beer–Lambert, mass ↔ molarity. In practice they are not hard; the friction is rearranging them for whichever variable is missing and converting between ng, µL, nM, bp and kDa without slipping a factor of 1000. Quater makes this a breeze.
 
-Let's take some examples of common lab calculations.
+Let's take some common examples:
 * **Conversions between unit types** (*e.g.* g/L ↔ mol/L). How concentrated is 60 ng of a 200 bp DNA fragment in 1 µL? Fill in the three known fields, select *Concentration*, tap *Solve* and get the answer, 461.54 nM, in the desired unit (see the middle screenshot).
 * **Preparing stocks**. How much powder do I weigh to make a 250 mM solution in 50 mL? It's the same formula, solved for a different quantity (mass). No need to rearrange formulas, Quater does this for you. Simply select *Mass* and you are all set!
 * **Unit conversions**. What's 60 Fahrenheit in Kelvin? Easy! Find the entry field for *Temperature*, select unit *Fahrenheit*, enter the value 60, and select unit *Kelvin*. The same box now displays the answer (288.71 K)!
