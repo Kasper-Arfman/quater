@@ -1,41 +1,44 @@
+"""Plot how much of a sample stays in the supernatant after centrifugation.
+
+A sphere sediments at its Stokes velocity, while diffusion counteracts pelleting.
+
+Usage: pip install matplotlib numpy && python tools/centrifuge.py
+"""
+
+from math import pi
+
 import matplotlib.pyplot as plt
 import numpy as np
 
-k = 1.380649e-23  # m2 kg s-2 k-1
-pi = 3.1415
-T = 298  # K
+BOLTZMANN = 1.380649e-23  # J/K
+STANDARD_GRAVITY = 9.80665  # m/s²
 
-# Solvent: Water
-DEN_M = 1000  # kg/m3 
-ETA = 0.89e-3  # Pa.s
+TEMPERATURE = 298  # K
+SOLVENT_DENSITY = 1000  # kg/m³, water
+SOLVENT_VISCOSITY = 0.89e-3  # Pa·s, water
+PARTICLE_DENSITY = 1350  # kg/m³, protein
+LIQUID_HEIGHT = 2e-2  # m
 
-# Sample details
-DEN_S = 1350  # kg/m3
-H = 2e-2  # m
-# H = 90e-3  # m
-
-# Centrifuge settings
-G = 10_000   # rcf
-t = 10 * 60  # seconds
+RELATIVE_CENTRIFUGAL_FORCE = 10_000  # × g
+DURATION = 10 * 60  # s
 
 
-def main():
-    r = np.geomspace(10e-9, 1000e-9, 201)
-    l = [sedimentation_fraction(ri) for ri in r]
+def supernatant_fraction(radius: np.ndarray) -> np.ndarray:
+    """Fraction of particles with the given radii (m) that is still in solution."""
+    acceleration = RELATIVE_CENTRIFUGAL_FORCE * STANDARD_GRAVITY
+    density_difference = PARTICLE_DENSITY - SOLVENT_DENSITY
+    velocity = 2 / 9 * radius**2 * density_difference * acceleration / SOLVENT_VISCOSITY
+    diffusion = BOLTZMANN * TEMPERATURE / (6 * pi * SOLVENT_VISCOSITY * radius)
+    distance = velocity * DURATION - np.sqrt(2 * diffusion * DURATION)
+    return 1 - np.clip(distance / LIQUID_HEIGHT, 0, 1)
 
-    plt.plot(r*1e9, l)
-    plt.xscale('log')
-    plt.xlabel('size [nm]')
-    plt.ylabel('supernatant')
+
+def main() -> None:
+    radius = np.geomspace(10e-9, 1000e-9, 201)
+    plt.semilogx(radius * 1e9, supernatant_fraction(radius))
+    plt.xlabel("Particle radius (nm)")
+    plt.ylabel("Fraction in supernatant")
     plt.show()
-
-
-def sedimentation_fraction(r):
-    v_sed = 2/9 * r**2 * (DEN_S - DEN_M) * G / ETA
-    D = k*T / (6*pi*ETA*r)
-    x = v_sed*t - (2 * D * t)**0.5
-    x = max(0, min(x, H))
-    return 1 - x / H
 
 
 if __name__ == "__main__":

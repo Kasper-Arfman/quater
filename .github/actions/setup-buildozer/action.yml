@@ -1,0 +1,20 @@
+name: Set up Buildozer
+description: Install Buildozer and the system packages it needs
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@v6
+      with:
+        distribution: temurin
+        java-version: "17"
+    - uses: actions/setup-python@v7
+      with:
+        python-version: "3.14"
+    - shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends \
+          autoconf automake autopoint build-essential ccache cmake gettext git \
+          libffi-dev libltdl-dev libncurses-dev libssl-dev libtool patch pkg-config \
+          unzip zip zlib1g-dev
+        pip install buildozer==1.6.0 "cython==0.29.37" setuptools legacy-cgi

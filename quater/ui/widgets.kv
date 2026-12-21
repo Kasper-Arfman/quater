@@ -1,0 +1,232 @@
+#:import Window kivy.core.window.Window
+#:import theme quater.ui.theme
+
+<TouchableRow>:
+
+<FlatButton@Button>:
+    background_normal: ''
+    background_down: ''
+    background_color: 0, 0, 0, 0
+
+<PrimaryButton@FlatButton>:
+    size_hint_y: None
+    height: dp(56)
+    font_size: sp(18)
+    bold: True
+    color: theme.TEXT_ON_ACCENT
+    canvas.before:
+        Color:
+            rgba: (1, 1, 1, 1) if self.state == 'normal' else (.75, .75, .75, 1)
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [self.height / 2]
+            texture: theme.ACCENT_GRADIENT
+
+<LeftLabel@Label>:
+    text_size: self.width, None
+    halign: 'left'
+    shorten: True
+    shorten_from: 'right'
+    color: theme.TEXT
+
+<NumberInput>:
+    multiline: False
+    write_tab: False
+    input_type: 'number'
+    halign: 'right'
+    font_size: sp(20)
+    padding: dp(14), (self.height - self.line_height) / 2
+    background_normal: ''
+    background_active: ''
+    background_disabled_normal: ''
+    background_color: 0, 0, 0, 0
+    foreground_color: theme.TEXT
+    hint_text_color: theme.TEXT_MUTED
+    cursor_color: theme.TEAL
+
+<VariableCard>:
+    orientation: 'vertical'
+    size_hint_y: None
+    height: dp(108)
+    padding: dp(14), dp(10), dp(14), dp(12)
+    spacing: dp(8)
+    canvas.before:
+        Color:
+            rgba: theme.GREEN_SURFACE if self.is_target else theme.SURFACE
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(18)]
+        Color:
+            rgba: theme.GREEN if self.is_target else theme.OUTLINE
+        Line:
+            width: dp(1.2) if self.is_target else dp(1)
+            rounded_rectangle: (*self.pos, *self.size, dp(18))
+
+    TouchableRow:
+        id: header
+        spacing: dp(10)
+        on_release: root.dispatch('on_select')
+
+        # The variable's symbol doubles as its radio button
+        Label:
+            text: root.variable.symbol if root.variable else ''
+            font_name: theme.SYMBOL_FONT
+            font_size: sp(15)
+            color: theme.GREEN if root.is_target else theme.TEAL
+            size_hint: None, None
+            size: dp(32), dp(32)
+            pos_hint: {'center_y': .5}
+            canvas.before:
+                Color:
+                    rgba: theme.GREEN if root.is_target else theme.TEXT_MUTED
+                Line:
+                    width: dp(1.2)
+                    circle: (*self.center, self.width / 2)
+        LeftLabel:
+            text: root.variable.name if root.variable else ''
+            font_size: sp(16)
+
+    BoxLayout:
+        size_hint_y: None
+        height: dp(44)
+        spacing: dp(10)
+
+        BoxLayout:
+            editing: number.focus
+            canvas.before:
+                Color:
+                    rgba: (0, 0, 0, 0) if root.is_target else theme.FIELD
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [dp(12)]
+                Color:
+                    rgba: theme.TEAL if self.editing else (0, 0, 0, 0)
+                Line:
+                    width: dp(1.2)
+                    rounded_rectangle: (*self.pos, *self.size, dp(12))
+            NumberInput:
+                id: number
+                disabled: root.is_target
+                disabled_foreground_color: theme.GREEN[:3] + [.4 if root.outdated else 1]
+                on_number: root.edit(args[1])
+                on_text_validate: root.dispatch('on_submit')
+        FlatButton:
+            id: unit_button
+            text: root.unit.symbol if root.unit else ''
+            font_name: theme.SYMBOL_FONT
+            font_size: sp(15)
+            color: theme.TEAL
+            size_hint_x: None
+            width: dp(92)
+            on_release: root.pick_unit()
+            canvas.before:
+                Color:
+                    rgba: theme.TEAL[:3] + [.14 if self.state == 'normal' else .3]
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [dp(12)]
+
+<PickerOption>:
+    size_hint_y: None
+    height: dp(42)
+    padding: dp(12), 0
+    spacing: dp(8)
+    opacity: .25 if self.disabled else 1
+    canvas.before:
+        Color:
+            rgba: theme.TEAL[:3] + [.16] if self.selected else theme.SURFACE_PRESSED if self.state == 'down' else (0, 0, 0, 0)
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(12)]
+        Color:
+            rgba: theme.TEAL if self.selected else (0, 0, 0, 0)
+        Line:
+            width: dp(1.1)
+            rounded_rectangle: (*self.pos, *self.size, dp(12))
+    Label:
+        text: root.symbol
+        font_name: theme.SYMBOL_FONT
+        font_size: sp(16)
+        color: theme.TEAL if root.selected else theme.TEXT
+        disabled_color: self.color
+        size_hint_x: None
+        width: max(self.texture_size[0], dp(20))
+    LeftLabel:
+        text: root.name
+        font_size: sp(14)
+        color: theme.TEXT_MUTED
+        disabled_color: self.color
+
+<PickerColumn@ScrollView>:
+    do_scroll_x: False
+    bar_width: dp(2)
+    bar_color: theme.TEXT_MUTED
+
+<PickerList@BoxLayout>:
+    orientation: 'vertical'
+    size_hint_y: None
+    height: self.minimum_height
+    spacing: dp(4)
+
+<UnitPicker>:
+    size_hint: .9, None
+    height: content.height
+    background: ''
+    background_color: 0, 0, 0, 0
+    overlay_color: 0, 0, 0, .65
+
+    BoxLayout:
+        id: content
+        orientation: 'vertical'
+        size_hint_y: None
+        height: self.minimum_height
+        padding: dp(18)
+        spacing: dp(14)
+        canvas.before:
+            Color:
+                rgba: theme.DIALOG
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [dp(24)]
+            Color:
+                rgba: theme.OUTLINE
+            Line:
+                rounded_rectangle: (*self.pos, *self.size, dp(24))
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(30)
+            LeftLabel:
+                text: root.title
+                font_size: sp(18)
+                bold: True
+            Label:
+                text: root.unit.symbol if root.unit else ''
+                font_name: theme.SYMBOL_FONT
+                font_size: sp(18)
+                color: theme.TEAL
+                size_hint_x: None
+                width: self.texture_size[0]
+        BoxLayout:
+            size_hint_y: None
+            height: min(max(prefixes.height, units.height), Window.height * .6)
+            spacing: dp(10) if root.has_prefixes else 0
+            PickerColumn:
+                size_hint_x: 1 if root.has_prefixes else None
+                width: 0
+                opacity: 1 if root.has_prefixes else 0
+                PickerList:
+                    id: prefixes
+            PickerColumn:
+                PickerList:
+                    id: units
+        PrimaryButton:
+            height: dp(48)
+            text: 'Done'
+            on_release: root.dismiss()

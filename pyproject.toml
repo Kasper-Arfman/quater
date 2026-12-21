@@ -1,0 +1,21 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "B", "UP", "SIM", "C4", "RUF"]
+ignore = [
+    "E741",    # `l` is the path length in A = ε·c·l
+    "RUF001",  # Greek letters and typographic characters in strings are deliberate
+    "RUF002",
+    "RUF003",
+    "RUF012",  # Kivy declares properties and events as class attributes
+]
+
+[tool.ruff.lint.per-file-ignores]
+"quater/calculators.py" = ["N803"]  # solver parameters use the equation's own symbols
+"tests/*" = ["N803"]

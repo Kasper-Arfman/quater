@@ -1,66 +1,62 @@
-# Tested: 2024/08/05
-# by Kasper Arfman
-name: Release AAB
-on: [release]
+# Builds the signed app and attaches it to the GitHub release.
+# See android/README.md for how to release and how to set up the signing key.
+name: Release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write # to attach files to the release
+
 jobs:
-  build-android:
-    name: Build for Android
-    runs-on: ubuntu-latest
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      P4A_RELEASE_KEYSTORE: ${{ github.workspace }}/../release.keystore
+      P4A_RELEASE_KEYALIAS: quater
+      P4A_RELEASE_KEYSTORE_PASSWD: ${{ secrets.KEYSTORE_PWD }}
+      P4A_RELEASE_KEYALIAS_PASSWD: ${{ secrets.KEYSTORE_PWD }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v2
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-buildozer
 
-      #N.B. Openjdk comes pre-installed, so it is left out here
-      - name: Buildozer dependencies
+      - name: Prepare signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
-          sudo apt update
-          sudo apt install -y git zip unzip python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev automake
-          pip install --user --upgrade Cython virtualenv
-          pip install --user --upgrade buildozer
+          if [ -z "$P4A_RELEASE_KEYSTORE_PASSWD" ]; then
+            echo "::error::The KEYSTORE_PWD secret is not set; see android/README.md"
+            exit 1
+          elif [ -n "$KEYSTORE_BASE64" ]; then
+            base64 --decode <<< "$KEYSTORE_BASE64" > "$P4A_RELEASE_KEYSTORE"
+          else
+            echo "::warning::Signing with a temporary key, so this build can't update an installed app; see android/README.md"
+            keytool -genkeypair -keystore "$P4A_RELEASE_KEYSTORE" -storetype PKCS12 \
+              -storepass:env P4A_RELEASE_KEYSTORE_PASSWD -alias "$P4A_RELEASE_KEYALIAS" \
+              -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Quater"
+          fi
 
-      # Check if buildozer still requires openjdk version 17.
-      # https://buildozer.readthedocs.io/en/latest/installation.html
-      - name: Build AAB
-        run: |
-          export JAVA_HOME=/usr/lib/jvm/temurin-17-jdk-amd64
-          export PATH=$JAVA_HOME/bin:$PATH
+      - name: Build AAB for Google Play
+        run: yes | buildozer android release
+      - name: Build APK for direct installation
+        env:
+          APP_ANDROID_RELEASE_ARTIFACT: apk # overrides buildozer.spec
+        run: yes | buildozer android release
+      - uses: ./.github/actions/verify-apk
 
-          # Verify Java
-          export JAVA_HOME=/usr/lib/jvm/temurin-17-jdk-amd64
-          export PATH=$JAVA_HOME/bin:$PATH
-          echo "JAVA_HOME is set to: $JAVA_HOME"
-          java -version
-          javac -version
-          ls /usr/lib/jvm
-          printenv | grep JAVA_HOME
-
-          # Create sign key
-          mkdir ~/keystores
-          keytool -genkey -v \
-            -keystore ~/keystores/mykey.keystore \
-            -alias myalias -keyalg RSA -keysize 2048 \
-            -validity 10000 \
-            -storepass ${{ secrets.KEYSTORE_PWD }} \
-            -dname "CN=Kasper Arfman, OU=N.A., O=N.A., L=Wageningen, ST=Gelderland, C=NL"
-
-          # convert the sign key
-          keytool -importkeystore \
-            -srckeystore ~/keystores/mykey.keystore \
-            -destkeystore ~/keystores/mykey.keystore \
-            -deststoretype pkcs12 \
-            -srcstorepass ${{ secrets.KEYSTORE_PWD }}
-
-          #Connect key with AAB file
-          yes | P4A_RELEASE_KEYSTORE=~/keystores/mykey.keystore \
-            P4A_RELEASE_KEYSTORE_PASSWD=${{ secrets.KEYSTORE_PWD }} \
-            P4A_RELEASE_KEYALIAS_PASSWD=${{ secrets.KEYSTORE_PWD }} \
-            P4A_RELEASE_KEYALIAS=myalias buildozer android release
-
-      - name: List bin directory
-        run: ls -R bin/
-
-      - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
-          name: Signed release
-          path: bin/**/*.aab
+          name: quater-release
+          path: |
+            bin/*.aab
+            bin/*.apk
+          if-no-files-found: error
+      - name: Attach to the GitHub release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" bin/*.aab bin/*.apk --clobber

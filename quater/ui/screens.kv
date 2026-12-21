@@ -1,0 +1,119 @@
+#:import theme quater.ui.theme
+
+<CalculatorTile>:
+    size_hint_y: None
+    height: dp(80)
+    padding: dp(18), dp(14)
+    canvas.before:
+        Color:
+            rgba: theme.SURFACE if self.state == 'normal' else theme.SURFACE_PRESSED
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(18)]
+        Color:
+            rgba: theme.OUTLINE
+        Line:
+            rounded_rectangle: (*self.pos, *self.size, dp(18))
+
+    BoxLayout:
+        orientation: 'vertical'
+        spacing: dp(4)
+        LeftLabel:
+            text: root.calculator.name if root.calculator else ''
+            font_size: sp(18)
+            bold: True
+        LeftLabel:
+            text: root.calculator.formula if root.calculator else ''
+            font_name: theme.SYMBOL_FONT
+            font_size: sp(14)
+            color: theme.TEAL
+    Label:
+        text: '›'
+        font_size: sp(28)
+        color: theme.TEXT_MUTED
+        size_hint_x: None
+        width: dp(16)
+
+<HomeScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(18), dp(20), dp(18), 0
+        spacing: dp(18)
+
+        BoxLayout:
+            orientation: 'vertical'
+            size_hint_y: None
+            height: self.minimum_height
+            spacing: dp(4)
+            LeftLabel:
+                text: 'Quater'
+                font_size: sp(34)
+                bold: True
+                size_hint_y: None
+                height: self.texture_size[1]
+            LeftLabel:
+                text: 'What do you want to calculate?'
+                font_size: sp(16)
+                color: theme.TEXT_MUTED
+                size_hint_y: None
+                height: self.texture_size[1]
+        ScrollView:
+            do_scroll_x: False
+            bar_width: 0
+            BoxLayout:
+                id: tiles
+                orientation: 'vertical'
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: dp(12)
+                padding: 0, 0, 0, dp(18)
+
+<CalculatorScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(18), dp(12), dp(18), dp(16)
+        spacing: dp(12)
+
+        TouchableRow:
+            id: back
+            size_hint_y: None
+            height: dp(56)
+            spacing: dp(12)
+            on_release: root.dispatch('on_back')
+            Label:
+                text: '‹'
+                font_size: sp(34)
+                color: theme.TEAL
+                size_hint_x: None
+                width: dp(20)
+            BoxLayout:
+                orientation: 'vertical'
+                LeftLabel:
+                    text: root.calculator.name if root.calculator else ''
+                    font_size: sp(20)
+                    bold: True
+                LeftLabel:
+                    text: root.calculator.formula if root.calculator else ''
+                    font_name: theme.SYMBOL_FONT
+                    font_size: sp(14)
+                    color: theme.TEXT_MUTED
+        ScrollView:
+            do_scroll_x: False
+            bar_width: 0
+            BoxLayout:
+                id: cards
+                orientation: 'vertical'
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: dp(12)
+        Label:
+            text: root.message
+            color: theme.ERROR
+            font_size: sp(14)
+            size_hint_y: None
+            height: dp(20)
+        PrimaryButton:
+            id: solve
+            text: 'Solve'
+            on_release: root.solve()

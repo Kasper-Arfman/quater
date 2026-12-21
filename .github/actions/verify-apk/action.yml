@@ -1,0 +1,18 @@
+name: Verify Android build
+description: Check that the packages in bin/ meet the requirements of recent Android versions
+runs:
+  using: composite
+  steps:
+    - name: Check target API level
+      shell: bash
+      run: |
+        api=$(sed -n 's/^android\.api = //p' buildozer.spec)
+        aapt2=$(ls "$HOME"/.buildozer/android/platform/android-sdk/build-tools/*/aapt2 | tail -n 1)
+        for apk in bin/*.apk; do
+          "$aapt2" dump badging "$apk" > badging.txt
+          grep -E "^(package|targetSdkVersion)" badging.txt
+          grep -q "^targetSdkVersion:'$api'" badging.txt
+        done
+    - name: Check support for 16 KB memory pages
+      shell: bash
+      run: python tools/check_page_size.py $(find bin -name '*.apk' -o -name '*.aab')
