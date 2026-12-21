@@ -18,3 +18,18 @@ runs:
           libffi-dev libltdl-dev libncurses-dev libssl-dev libtool patch pkg-config \
           unzip zip zlib1g-dev
         pip install buildozer==1.6.0 "cython==0.29.37" setuptools legacy-cgi
+
+    # Left to itself, Buildozer installs the newest build tools, even if they are a preview.
+    # That makes builds unpredictable, and fails because it misspells the names of previews.
+    - name: Install the Android SDK
+      shell: bash
+      run: |
+        api=$(sed -n 's/^android\.api = //p' buildozer.spec)
+        sdk="$HOME/.buildozer/android/platform/android-sdk"
+        mkdir -p "$sdk"
+        cp -r "$ANDROID_HOME/cmdline-tools/latest" "$sdk/tools" # where Buildozer looks for it
+        cp -r "$ANDROID_HOME/licenses" "$sdk/licenses"
+        "$sdk/tools/bin/sdkmanager" --sdk_root="$sdk" \
+          platform-tools "platforms;android-$api" "build-tools;$api.0.0"
+        test -x "$sdk/build-tools/$api.0.0/aidl"
+        echo "APP_ANDROID_SKIP_UPDATE=True" >> "$GITHUB_ENV" # overrides buildozer.spec

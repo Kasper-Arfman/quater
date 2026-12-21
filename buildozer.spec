@@ -29,6 +29,8 @@ android.ndk = 28c
 android.ndk_api = 24
 android.archs = arm64-v8a, armeabi-v7a
 android.accept_sdk_license = True
+# CI turns this on, because it installs fixed versions of the SDK packages itself.
+android.skip_update = False
 android.allow_backup = True
 android.release_artifact = aab
 android.extra_manifest_application_arguments = %(source.dir)s/android/application_attributes.txt
