@@ -1,13 +1,19 @@
 # Quater
 
-<img src="docs/images/concentration.png" alt="Quater's Concentration screen: 60 ng of a 200 bp DNA fragment in 1 µL gives 461.54 nM" width="260" align="right">
+<p align="center">
+  <img src="docs/images/home.png" alt="The menu with all calculators" width="32%">
+  <img src="docs/images/concentration.png" alt="Quater's Concentration screen: 60 ng of a 200 bp DNA fragment in 1 µL gives 461.54 nM" width="32%">
+  <img src="docs/images/units.png" alt="Choosing a prefix and unit for the mass" width="32%">
+</p>
+
+
 
 **A mobile calculator for everyday lab equations.** Enter the values you know, choose any variable to solve for, and get the answer in the units you want.
 
 Lab work keeps coming back to the same few relations: C₁V₁ = C₂V₂, Beer–Lambert, mass ↔ molarity. In practice they are not hard; the friction is rearranging them for whichever variable is missing and converting between ng, µL, nM, bp and kDa without slipping a factor of 1000. Quater makes this a breeze.
 
 Let's take some examples of common lab calculations.
-* **Conversions between unit types** (*e.g.* g/L ↔ mol/L). How concentrated is 60 ng of a 200 bp DNA fragment in 1 µL? Fill in the three known fields, select *Concentration*, tap *Solve* and get the answer, 461.54 nM, in the desired unit (see screenshot).
+* **Conversions between unit types** (*e.g.* g/L ↔ mol/L). How concentrated is 60 ng of a 200 bp DNA fragment in 1 µL? Fill in the three known fields, select *Concentration*, tap *Solve* and get the answer, 461.54 nM, in the desired unit (see the middle screenshot).
 * **Preparing stocks**. How much powder do I weigh to make a 250 mM solution in 50 mL? It's the same formula, solved for a different quantity (mass). No need to rearrange formulas, Quater does this for you. Simply select *Mass* and you are all set!
 * **Unit conversions**. What's 60 Fahrenheit in Kelvin? Easy! Find the entry field for *Temperature*, select unit *Fahrenheit*, enter the value 60, and select unit *Kelvin*. The same box now displays the answer (288.71 K)!
 * **Forget about constants**. Question: What's 6π times the viscosity of water at room temperature? Answer: a nuisance! There is no need to remember constants and type them into your calculator, Quater does this for you! That's why Quater is faster than other calculators, even if you have the formula memorized.
@@ -19,8 +25,6 @@ Let's take some examples of common lab calculations.
 * **Dilution**. C₁V₁ = C₂V₂
 * **Diffusion**. ⟨x²⟩ = 2Dt, with D = k<sub>B</sub>T / 6πηr
 * **Gas law**. p · V = n · R · T
-
-<img src="docs/images/home.png" alt="The menu with all calculators" width="230"> <img src="docs/images/units.png" alt="Choosing a unit for the volume" width="230">
 
 Every field lets you combine a prefix (milli, micro, nano, ...) with a unit. Besides SI and lab units such as nM, Å, kDa and mg/dL, there are inches, ounces, gallons, psi and °F. For biomolecules, enter a molar mass by length: base pairs (650 g/mol), DNA or RNA nucleotides (330 and 340 g/mol) or amino acids (110 g/mol).
 
