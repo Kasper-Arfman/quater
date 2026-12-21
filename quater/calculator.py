@@ -46,10 +46,8 @@ class Calculator:
     def __post_init__(self) -> None:
         """Reject inconsistent definitions at import time rather than on first use."""
         keys = {variable.key for variable in self.variables}
-        if len(keys) != len(self.variables):
-            raise ValueError(f"{self.name}: variable keys must be unique")
-        if self.target not in keys:
-            raise ValueError(f"{self.name}: unknown target {self.target!r}")
+        if len(keys) != len(self.variables):  raise ValueError(f"{self.name}: variable keys must be unique")
+        if self.target not in keys:           raise ValueError(f"{self.name}: unknown target {self.target!r}")
         for variable in self.variables:
             if set(inspect.signature(variable.solve).parameters) != keys - {variable.key}:
                 raise ValueError(
@@ -62,14 +60,10 @@ class Calculator:
         known = {v.key: values[v.key] for v in self.variables if v.key != target}
 
         for variable in self.variables:
-            if known.get(variable.key, 0) < 0:
-                raise CalculationError(f"{variable.name} can't be below zero")
-        try:
-            result = solver(**known)
-        except ZeroDivisionError:
-            raise CalculationError("No solution: this would divide by zero") from None
-        except OverflowError:
-            result = math.inf
-        if not math.isfinite(result):
-            raise CalculationError("The result is too large")
+            if known.get(variable.key, 0) < 0:  raise CalculationError(f"{variable.name} can't be below zero")
+
+        try:   result = solver(**known)
+        except ZeroDivisionError:      raise CalculationError("No solution: this would divide by zero") from None
+        except OverflowError:          result = math.inf
+        if not math.isfinite(result):  raise CalculationError("The result is too large")
         return result

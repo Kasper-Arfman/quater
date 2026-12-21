@@ -3,12 +3,13 @@ testpaths = ["tests"]
 pythonpath = ["."]
 
 [tool.ruff]
-line-length = 100
+line-length = 120
 target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "N", "B", "UP", "SIM", "C4", "RUF"]
 ignore = [
+    "E701",    # short checks may go on one line: `if x < 0:  raise ...`
     "E741",    # `l` is the path length in A = ε·c·l
     "RUF001",  # Greek letters and typographic characters in strings are deliberate
     "RUF002",
